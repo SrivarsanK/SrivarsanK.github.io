@@ -45,19 +45,20 @@ export const socials = [
 const catalogue = [
   {
     slug: 'glide',
-    stars: 175,
+    stars: 210,
     shot: 'The Glide editor open on a test site, with the layers tree, a live canvas and the properties panel',
     name: 'Glide',
     category: 'Local-first visual code editor',
-    summary: 'A local-first visual editor that writes changes back to source code.',
+    summary: 'An open-source local visual editor for Vite, React, Vue, Svelte, Astro, and HTML that writes atomic AST diffs straight back to source code.',
     repository: 'https://github.com/SrivarsanK/Glide',
+    live: 'https://glidesrc.vercel.app',
     started: '2026-06',
     context: 'Open source, Apache-2.0',
     stack: ['TypeScript', 'Node.js', 'Vite', 'Babel', 'Recast'],
     sections: [
-      ['What it does', 'Glide lets developers edit a running web interface visually. Moving an element or changing its styles updates the original source file, so the edits can be reviewed in Git.'],
-      ['How it works', 'A Node.js proxy connects to a Vite development server and links rendered elements to their source locations. AST and CST transformations update the relevant attributes, styles, or classes while preserving nearby formatting and comments.'],
-      ['Framework support', 'Glide supports React JSX and TSX, Vue single-file components, Svelte, Astro, and HTML.'],
+      ['What it does', 'Glide lets developers select and edit elements directly on their running Vite dev server. Changing colors, spacing, text, or layout writes atomic diffs straight into source code so every visual tweak lands as a clean Git diff—no cloud sync and no separate design file. Live website and docs: glidesrc.vercel.app.'],
+      ['How it works', 'A dev-only Vite plugin (glideSourceStamping) stamps elements with file, line, and column coordinates and serves the canvas at /__glide/ on 127.0.0.1 for origin isolation. A serialized transaction server verifies SHA-256 file digests and splices only the edited token via Recast/Babel AST or exact tag-position writers while preserving comments, formatting, and Tailwind responsive/state variants.'],
+      ['Framework support & AI agents', 'Glide supports React JSX/TSX (including structural edits and cn/clsx/cva class expressions), Vue single-file components, Svelte, Astro, and plain HTML. It also ships a 14-tool stdio MCP server and bundled skills for Claude Code, Cursor, Antigravity, and Codex so coding agents can read live canvas selections and write undoable edits.'],
     ],
   },
   {

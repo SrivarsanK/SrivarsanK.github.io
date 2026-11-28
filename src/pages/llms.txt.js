@@ -13,7 +13,7 @@ export function GET({ site }) {
     '',
     '## Projects',
     '',
-    ...projects.map((p) => `- [${p.name}](${url('/projects/' + p.slug + '/')}): ${p.summary} ${p.context}. Stack: ${p.stack.join(', ')}.${p.private ? '' : ' Source: ' + p.repository}`),
+    ...projects.map((p) => `- [${p.name}](${url('/projects/' + p.slug + '/')}): ${p.summary} ${p.context}. Stack: ${p.stack.join(', ')}.${p.live ? ' Live: ' + p.live + '.' : ''}${p.private ? '' : ' Source: ' + p.repository}`),
     '',
     '## Pages',
     '',
