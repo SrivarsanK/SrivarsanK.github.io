@@ -4,8 +4,8 @@ use lettre::{Message, SmtpTransport, Transport};
 fn main() {
     let _ = dotenvy::from_filename("../.env");
     
-    let smtp_username = std::env::var("SMTP_USERNAME").unwrap_or_else(|_| "srivarsankannan@gmail.com".to_string());
-    let smtp_password = std::env::var("SMTP_PASSWORD").unwrap_or_else(|_| "ipjg lrcd dmxl ylsz".to_string());
+    let smtp_username = std::env::var("SMTP_USERNAME").expect("SMTP_USERNAME must be set in .env");
+    let smtp_password = std::env::var("SMTP_PASSWORD").expect("SMTP_PASSWORD must be set in .env");
     let clean_password = smtp_password.replace(" ", "");
 
     let email = Message::builder()
