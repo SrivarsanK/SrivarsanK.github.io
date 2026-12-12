@@ -196,23 +196,27 @@ const route = path.map((_, i) => (i === 0
             <span class="ledger-count">{leadership.length} roles</span>
           </header>
           <ol class="ledger-list">
-            {leadership.map((item) => (
-              <li>
-                <div class="ledger-row">
-                  <span class="ledger-badge">{item.role}</span>
-                  <span class="ledger-date">{item.dates}</span>
-                </div>
-                <strong class="ledger-title">{item.organization}</strong>
-                <p class="ledger-meta">{item.impact}</p>
-                {item.links?.length > 0 && (
-                  <div class="ledger-links">
-                    {item.links.map((link) => (
-                      <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a>
-                    ))}
+            {leadership.map((item) => {
+              const showPrev = item.previousRole && !item.impact?.toLowerCase().includes(item.previousRole.split('(')[0].trim().toLowerCase());
+              return (
+                <li>
+                  <div class="ledger-row">
+                    <span class="ledger-badge">{item.role}</span>
+                    <span class="ledger-date">{item.dates}</span>
                   </div>
-                )}
-              </li>
-            ))}
+                  <strong class="ledger-title">{item.organization}</strong>
+                  {showPrev && <p class="ledger-meta">Previously: {item.previousRole}</p>}
+                  <p class="ledger-meta">{item.impact}</p>
+                  {item.links?.length > 0 && (
+                    <div class="ledger-links">
+                      {item.links.map((link) => (
+                        <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </section>
       </div>

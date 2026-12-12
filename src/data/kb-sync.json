@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-12T19:57:32.540Z",
+  "lastSyncedAt": "2026-12-12T20:34:37.911Z",
   "identity": {
     "name": "K. Srivarsan",
     "handle": "SrivarsanK",
@@ -535,9 +535,10 @@
       "id": "dsc-srm-ramapuram-tech-lead",
       "role": "Technical Lead",
       "organization": "Developer Students Club (DSC), SRM IST Ramapuram",
-      "dates": "2026 - Present",
+      "dates": "May 2026 - Present",
+      "previousRole": "Core Team Member (Technical) (Mar 2025 - May 2026)",
       "status": "active",
-      "impact": "Authored 164★ DSC Discord Bot (Node.js, PostgreSQL, Tesseract OCR); engineered DSC Portal (283 commits), IdeaTech, and hackcelerate.org.",
+      "impact": "Promoted to Technical Lead (May 2026) after serving as Core Team Member (Technical) from Mar 2025 - May 2026. Authored 164★ DSC Discord Bot (Node.js, PostgreSQL, Tesseract OCR); engineered DSC Portal (283 commits), IdeaTech, and hackcelerate.org.",
       "links": [
         {
           "label": "DSC Discord Bot",
@@ -562,6 +563,7 @@
       "role": "Organizer",
       "organization": "Hackcelerate '26",
       "dates": "Jan 2026",
+      "previousRole": null,
       "status": "completed",
       "impact": "Organized 24-hour national hackathon with 3,700+ participants, 150+ shipped projects, 6 tracks, and INR 1,00,000+ prize pool.",
       "links": [
@@ -576,6 +578,7 @@
       "role": "Co-organizer",
       "organization": "DEV SUMMIT '26",
       "dates": "Oct 2026",
+      "previousRole": null,
       "status": "completed",
       "impact": "Co-organized 4-track industry technology summit spanning AI, cybersecurity, networking, and emerging hardware.",
       "links": [
@@ -590,6 +593,7 @@
       "role": "Student Coordinator",
       "organization": "Technorally 2.0",
       "dates": "Sep 2026",
+      "previousRole": null,
       "status": "completed",
       "impact": "Coordinated 3-round technical competition (GeoGuessr, Tech Arena, Debugging), managing logistics and scoring.",
       "links": [

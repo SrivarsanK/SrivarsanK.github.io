@@ -9,7 +9,7 @@ export function GET({ site }) {
     '',
     '> ' + profile.description,
     '',
-    `${profile.name} is ${ageOn(now)} and studies ${profile.course} at ${education.institution} (${profile.batch.join('–')} batch, ${studyLabel(now)}, CGPA ${education.cgpa}). ${kbMetrics.totalStars}+ GitHub stars across ${kbMetrics.publicRepos} public repositories; creator of Glide (${kbMetrics.glideStars} stars, ${kbMetrics.glideNpmDownloads.toLocaleString('en-US')}+ npm downloads). Open to internships and open-source work.`,
+    `${profile.name} is ${ageOn(now)} and studies ${profile.course} at ${education.institution} (${profile.batch.join('-')} batch, ${studyLabel(now)}, CGPA ${education.cgpa}). ${kbMetrics.totalStars}+ GitHub stars across ${kbMetrics.publicRepos} public repositories; creator of Glide (${kbMetrics.glideStars} stars, ${kbMetrics.glideNpmDownloads.toLocaleString('en-US')}+ npm downloads). Open to internships and open-source work.`,
     '',
     '## Projects',
     '',
@@ -17,11 +17,14 @@ export function GET({ site }) {
     '',
     '## Recognition & Awards',
     '',
-    ...awards.map((a) => `- **${a.result}** — ${a.event} (${a.organization}, ${a.year})${a.projectName ? ' · ' + a.projectName : ''}${a.eventUrl ? ' · Event: ' + a.eventUrl : ''}${a.url ? ' · Link: ' + a.url : ''}`),
+    ...awards.map((a) => `- **${a.result}** - ${a.event} (${a.organization}, ${a.year})${a.projectName ? ' · ' + a.projectName : ''}${a.eventUrl ? ' · Event: ' + a.eventUrl : ''}${a.url ? ' · Link: ' + a.url : ''}`),
     '',
     '## Leadership',
     '',
-    ...leadership.map((l) => `- **${l.role}, ${l.organization}** (${l.dates}): ${l.impact}`),
+    ...leadership.map((l) => {
+      const showPrev = l.previousRole && !l.impact?.toLowerCase().includes(l.previousRole.split('(')[0].trim().toLowerCase());
+      return `- **${l.role}, ${l.organization}** (${l.dates}${showPrev ? `; previously ${l.previousRole}` : ''}): ${l.impact}`;
+    }),
     '',
     '## Pages',
     '',

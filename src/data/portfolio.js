@@ -90,7 +90,7 @@ const catalogue = [
     context: `Open source · ${glideVersion} · ${glideNpm}+ npm`,
     stack: ['TypeScript', 'Node.js', 'Vite', 'React', 'Vue', 'Svelte', 'Astro', 'MCP', 'Babel', 'Recast'],
     sections: [
-      ['What it does', `Glide (${glideVersion}, Apache-2.0, ${glideNpm}+ npm downloads via @srivarsank/glide) lets developers select and edit elements directly on their running Vite dev server. Changing colours, spacing, text, or layout writes atomic diffs straight into source code so every visual tweak lands as a clean Git diff—no cloud sync and no separate design file. Live docs and showcase: glidesrc.com (100/100 SEO/GEO).`],
+      ['What it does', `Glide (${glideVersion}, Apache-2.0, ${glideNpm}+ npm downloads via @srivarsank/glide) lets developers select and edit elements directly on their running Vite dev server. Changing colours, spacing, text, or layout writes atomic diffs straight into source code so every visual tweak lands as a clean Git diff - no cloud sync and no separate design file. Live docs and showcase: glidesrc.com (100/100 SEO/GEO).`],
       ['How it works', 'A dev-only Vite plugin (glideSourceStamping) stamps elements with file, line, and column coordinates and serves the canvas at /__glide/ on 127.0.0.1 for origin isolation. A serialized transaction server verifies SHA-256 stale-file digests and splices only the edited token via Babel, Recast, and PostCSS AST/CST writers while preserving comments, formatting, and Tailwind responsive/state variants.'],
       ['Framework support, AI agents & verification', 'Glide supports React, Next.js, Vue SFCs, Svelte, Astro, and plain HTML. It ships a zero-SDK 18-tool stdio MCP server plus 3 bundled coding-agent skills for Claude Code, Cursor, Antigravity, and Codex, backed by 79 Vitest suites (909 passing tests) and indexed in XERJ Corpus Hub.'],
     ],
@@ -123,10 +123,10 @@ const catalogue = [
     repository: kbProjects.pranrakshak?.repoUrl ?? 'https://github.com/SrivarsanK/PranRakshak',
     eventUrl: 'https://www.vishwakarma-awards.org/',
     started: '2026-10',
-    context: 'Vishwakarma Awards 2026–27 · Stage 3 (Ongoing)',
+    context: 'Vishwakarma Awards 2026-27 · Stage 3 (Ongoing)',
     stack: ['C / C++', 'Python', 'FastAPI', 'SQLite', 'ESP32-C3', 'BLE Mesh'],
     sections: [
-      ['What it does', 'PranRakshak is an active wall-mounted, zero-cloud mine gas-leak pinpointing platform and digital twin built by Team Codemium (VK26-IITH-SM-0275). Currently in ongoing Stage 3 (Functional Prototype) development (Oct 2026 - Present) for the Vishwakarma Awards 2026–27 organized by Maker Bhavan Foundation and IIT Hyderabad.'],
+      ['What it does', 'PranRakshak is an active wall-mounted, zero-cloud mine gas-leak pinpointing platform and digital twin built by Team Codemium (VK26-IITH-SM-0275). Currently in ongoing Stage 3 (Functional Prototype) development (Oct 2026 - Present) for the Vishwakarma Awards 2026-27 organized by Maker Bhavan Foundation and IIT Hyderabad.'],
       ['Embedded firmware & physics twin', 'Portable ISO C11 10 Hz DSP firmware runs on ESP32-C3 wall nodes and transmits compact 11-byte unsegmented BLE Mesh PDUs to an offline gateway. A Python 1D-FVM Taylor-ADE MAP solver pinpoints leak positions with a 0.130 m median error across 25/25 Monte Carlo runs and 100% rejection of transient 3-second puffs.'],
       ['Offline portal & verification', 'All telemetry and incidents log to a tamper-evident SHA-256 SQLite WAL blackbox surfaced through a 140.95 KiB zero-cloud 5-page Mine Control Portal (2D/2.5D tunnel maps, fault checks, and LIVE BLE Hardware Lock), verified by 43/43 passing pytest tests.'],
     ],
@@ -145,7 +145,7 @@ const catalogue = [
     context: 'Guidewire DEVTrails 2026 · Semi-Finalist',
     stack: ['Next.js', 'TypeScript', 'React', 'FastAPI', 'Python', 'XGBoost', 'Convex', 'Docker', 'Tailwind CSS'],
     sections: [
-      ['What it does', 'RideSuraksha is a parametric income insurance PWA for India’s gig delivery workers. When a verified disruption such as heavy rain, severe pollution, or a curfew stops deliveries, the payout triggers automatically to the worker’s UPI account—no claim form and no adjuster.'],
+      ['What it does', 'RideSuraksha is a parametric income insurance PWA for India’s gig delivery workers. When a verified disruption such as heavy rain, severe pollution, or a curfew stops deliveries, the payout triggers automatically to the worker’s UPI account - no claim form and no adjuster.'],
       ['How it works', 'Workers pay a weekly premium priced by XGBoost zone risk models adjusted with live weather forecasts. Automated anti-fraud checks cross-verify GPS traces, accelerometer telemetry, nearby worker readings, and historical patterns before releasing funds.'],
       ['Recognition', 'Semi-Finalist at Guidewire DEVTrails 2026 (103 commits), built end-to-end across Next.js, FastAPI, XGBoost, Convex, and Docker.'],
     ],
