@@ -123,10 +123,10 @@ const catalogue = [
     repository: kbProjects.pranrakshak?.repoUrl ?? 'https://github.com/SrivarsanK/PranRakshak',
     eventUrl: 'https://www.vishwakarma-awards.org/',
     started: '2026-10',
-    context: 'Vishwakarma Awards 2026–27 · Stage 3 Qualifier',
+    context: 'Vishwakarma Awards 2026–27 · Stage 3 (Ongoing)',
     stack: ['C / C++', 'Python', 'FastAPI', 'SQLite', 'ESP32-C3', 'BLE Mesh'],
     sections: [
-      ['What it does', 'PranRakshak is a wall-mounted, zero-cloud mine gas-leak pinpointing platform and digital twin built by Team Codemium (VK26-IITH-SM-0275). It advanced to Stage 3 (Functional Prototype) at the Vishwakarma Awards 2026–27 organized by Maker Bhavan Foundation and IIT Hyderabad.'],
+      ['What it does', 'PranRakshak is an active wall-mounted, zero-cloud mine gas-leak pinpointing platform and digital twin built by Team Codemium (VK26-IITH-SM-0275). Currently in ongoing Stage 3 (Functional Prototype) development (Oct 2026 - Present) for the Vishwakarma Awards 2026–27 organized by Maker Bhavan Foundation and IIT Hyderabad.'],
       ['Embedded firmware & physics twin', 'Portable ISO C11 10 Hz DSP firmware runs on ESP32-C3 wall nodes and transmits compact 11-byte unsegmented BLE Mesh PDUs to an offline gateway. A Python 1D-FVM Taylor-ADE MAP solver pinpoints leak positions with a 0.130 m median error across 25/25 Monte Carlo runs and 100% rejection of transient 3-second puffs.'],
       ['Offline portal & verification', 'All telemetry and incidents log to a tamper-evident SHA-256 SQLite WAL blackbox surfaced through a 140.95 KiB zero-cloud 5-page Mine Control Portal (2D/2.5D tunnel maps, fault checks, and LIVE BLE Hardware Lock), verified by 43/43 passing pytest tests.'],
     ],
@@ -266,11 +266,17 @@ const liveRepo = async (project) => {
   }
 };
 
+export const monthLabel = (started) =>
+  new Date(started + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
 // Ranked by stars, most first. A private repository has no public count and ranks last.
-export const projects = (await Promise.all(catalogue.map(async (project) => ({ ...project, private: false, ...(await liveRepo(project)) }))))
+export const projects = (await Promise.all(catalogue.map(async (project) => ({
+  ...project,
+  dates: kbProjects[project.slug]?.dates ?? monthLabel(project.started),
+  status: kbProjects[project.slug]?.status ?? 'shipped',
+  private: false,
+  ...(await liveRepo(project)),
+}))))
   .sort((a, b) => a.private - b.private || b.stars - a.stars);
 
 export const usedIn = (skill) => projects.filter((project) => project.stack.includes(skill));
-
-export const monthLabel = (started) =>
-  new Date(started + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });

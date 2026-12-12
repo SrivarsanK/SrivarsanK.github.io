@@ -154,7 +154,7 @@ const route = path.map((_, i) => (i === 0
               <i class="route-pin" aria-hidden="true"></i>
               <a class="route-card" href={'/projects/' + project.slug + '/'}>
                 <strong>{project.name}</strong>
-                <span>{project.context}</span>
+                <span>{project.context}{project.status === 'active' && project.dates ? ` · ${project.dates}` : ''}</span>
                 <p>{project.summary}</p>
               </a>
             </li>

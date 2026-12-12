@@ -42,7 +42,7 @@ const schema = {
         <div><dt>GitHub</dt><dd><Stars project={project} /></dd></div>
         <div><dt>Rank</dt><dd>#{rank} of {projects.length} by stars</dd></div>
         {project.npmDownloads && <div><dt>npm</dt><dd>{project.npmDownloads.toLocaleString('en-US')}+ downloads</dd></div>}
-        <div><dt>Started</dt><dd>{monthLabel(project.started)}</dd></div>
+        <div><dt>Timeline</dt><dd>{project.dates || monthLabel(project.started)}</dd></div>
         <div>
           <dt>Built for</dt>
           <dd>
