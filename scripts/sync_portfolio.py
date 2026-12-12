@@ -5,7 +5,15 @@ from pathlib import Path
 import urllib.request
 
 OWNER = "SrivarsanK"
-FEATURED_NAMES = {"Glide": "Glide", "aws_a4b": "Nexus Solo"}
+FEATURED_NAMES = {
+    "Glide": "Glide",
+    "PranRakshak": "PranRakshak",
+    "RideSuraksha": "RideSuraksha",
+    "aws_a4b": "Nexus Solo",
+    "SIH-inthack-2026": "YARA",
+    "discordbot": "DSC Discord Bot",
+    "UrjaBandhu": "UrjaBandhu",
+}
 
 
 def get_json(path):

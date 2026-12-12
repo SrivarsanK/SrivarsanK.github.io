@@ -1,4 +1,4 @@
-import { profile, projects, socials, ageOn, studyLabel } from '../data/portfolio.js';
+import { profile, projects, socials, awards, leadership, kbMetrics, education, ageOn, studyLabel } from '../data/portfolio.js';
 
 // A plain-Markdown summary for AI agents (llmstxt.org), built from the same data as the pages so it never drifts from them.
 export function GET({ site }) {
@@ -9,16 +9,25 @@ export function GET({ site }) {
     '',
     '> ' + profile.description,
     '',
-    `${profile.name} is ${ageOn(now)} and studies ${profile.course} at SRM Institute of Science and Technology, Ramapuram, Chennai (${profile.batch.join('–')} batch, ${studyLabel(now)}). Interested in compiler design and developer tools; open to internships and open-source work.`,
+    `${profile.name} is ${ageOn(now)} and studies ${profile.course} at ${education.institution} (${profile.batch.join('–')} batch, ${studyLabel(now)}, CGPA ${education.cgpa}). ${kbMetrics.totalStars}+ GitHub stars across ${kbMetrics.publicRepos} public repositories; creator of Glide (${kbMetrics.glideStars} stars, ${kbMetrics.glideNpmDownloads.toLocaleString('en-US')}+ npm downloads). Open to internships and open-source work.`,
     '',
     '## Projects',
     '',
-    ...projects.map((p) => `- [${p.name}](${url('/projects/' + p.slug + '/')}): ${p.summary} ${p.context}. Stack: ${p.stack.join(', ')}.${p.live ? ' Live: ' + p.live + '.' : ''}${p.private ? '' : ' Source: ' + p.repository}`),
+    ...projects.map((p) => `- [${p.name}](${url('/projects/' + p.slug + '/')}): ${p.summary} ${p.context}. Stack: ${p.stack.join(', ')}.${p.live ? ' Live: ' + p.live + '.' : ''}${p.eventUrl ? ' Event: ' + p.eventUrl + '.' : ''}${p.private ? '' : ' Source: ' + p.repository}`),
+    '',
+    '## Recognition & Awards',
+    '',
+    ...awards.map((a) => `- **${a.result}** — ${a.event} (${a.organization}, ${a.year})${a.projectName ? ' · ' + a.projectName : ''}${a.eventUrl ? ' · Event: ' + a.eventUrl : ''}${a.url ? ' · Link: ' + a.url : ''}`),
+    '',
+    '## Leadership',
+    '',
+    ...leadership.map((l) => `- **${l.role}, ${l.organization}** (${l.dates}): ${l.impact}`),
     '',
     '## Pages',
     '',
-    `- [About](${url('/about.html')}): background, studies, and the internships Srivarsan is looking for`,
-    `- [Home](${url('/')}): every project ranked by GitHub stars, skills, and a contact form`,
+    `- [About](${url('/about.html')}): background, CGPA, verified awards, leadership, and internships`,
+    `- [Home](${url('/')}): projects ranked by GitHub stars, skills, recognition, leadership, and contact form`,
+    `- [Desktop OS Mode](${url('/desktop/')}): Rust/Dioxus WebAssembly desktop simulator`,
     '',
     '## Contact',
     '',

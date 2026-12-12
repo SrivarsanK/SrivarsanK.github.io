@@ -1,0 +1,1065 @@
+{
+  "schemaVersion": 1,
+  "lastSyncedAt": "2026-12-12T19:57:32.540Z",
+  "identity": {
+    "name": "K. Srivarsan",
+    "handle": "SrivarsanK",
+    "tagline": "AI, Systems & Full-Stack Developer",
+    "bio": "Building code-native dev tools, real-time AI/ML systems, and embedded digital twins.",
+    "location": "Chennai, Tamil Nadu, India",
+    "education": {
+      "institution": "SRM Institute of Science & Technology (Ramapuram)",
+      "degree": "B.Tech Artificial Intelligence",
+      "graduation": "Class of 2028",
+      "cgpa": "9.19/10"
+    },
+    "links": {
+      "portfolio": "https://srivarsank.github.io/",
+      "portfolioWasm": "https://srivarsank.github.io/desktop/",
+      "github": "https://github.com/SrivarsanK",
+      "linkedin": "https://www.linkedin.com/in/ksrivarsan/",
+      "x": "https://x.com/KSrivarsan",
+      "instagram": "https://www.instagram.com/srivarsankannan/",
+      "glideSite": "https://www.glidesrc.com/"
+    },
+    "metrics": {
+      "publicRepos": 61,
+      "followers": 49,
+      "totalStars": 621,
+      "nonForkStars": 406,
+      "forkStars": 215,
+      "glideStars": 230,
+      "glideForks": 11,
+      "glideNpmDownloads": 2868,
+      "dscBotStars": 164
+    }
+  },
+  "projects": {
+    "glide": {
+      "id": "glide",
+      "slug": "glide",
+      "name": "Glide",
+      "subtitle": "Code-Native Visual Programming Environment",
+      "status": "active",
+      "badgeLabel": "v3.1.1",
+      "year": "2026",
+      "dates": "Jun 2026 - Present",
+      "role": "Creator & Maintainer",
+      "repoUrl": "https://github.com/SrivarsanK/Glide",
+      "liveUrl": "https://www.glidesrc.com/",
+      "npmUrl": "https://www.npmjs.com/package/@srivarsank/glide",
+      "stars": 230,
+      "forks": 11,
+      "npmDownloads": 2868,
+      "commits": 914,
+      "summary": "Local-first visual editor for React, Next.js, Vue, Svelte, Astro & HTML with syntax-preserving Babel/Recast/PostCSS AST write-back, 18 stdio MCP tools, and 909 Vitest tests.",
+      "tags": [
+        "TypeScript",
+        "AST/CST",
+        "Vite",
+        "MCP",
+        "React/Vue/Svelte/Astro"
+      ]
+    },
+    "ridesuraksha": {
+      "id": "ridesuraksha",
+      "slug": "ridesuraksha",
+      "name": "RideSuraksha",
+      "subtitle": "Parametric Gig-Worker Income Insurance PWA",
+      "status": "shipped",
+      "badgeLabel": "GUIDEWIRE DEVTrails | Semi-Finalist",
+      "year": "2026",
+      "dates": "Mar 2026",
+      "role": "Full-Stack & ML Engineer",
+      "repoUrl": "https://github.com/SrivarsanK/RideSuraksha",
+      "liveUrl": "https://ridesuraksha.vercel.app/",
+      "npmUrl": null,
+      "stars": 7,
+      "forks": 3,
+      "npmDownloads": null,
+      "commits": 103,
+      "summary": "Parametric income insurance PWA for gig delivery workers with XGBoost risk pricing, automated weather/disruption UPI payouts, and GPS/accelerometer anti-fraud.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "FastAPI",
+        "XGBoost",
+        "Convex"
+      ]
+    },
+    "pranrakshak": {
+      "id": "pranrakshak",
+      "slug": "pranrakshak",
+      "name": "PranRakshak",
+      "subtitle": "Offline Mine Gas-Leak Pinpointing & Digital Twin",
+      "status": "active",
+      "badgeLabel": "VISHWAKARMA AWARDS · Stage 3",
+      "year": "2026",
+      "dates": "Oct 2026 - Present",
+      "role": "Systems & Firmware Lead (Team Codemium)",
+      "repoUrl": "https://github.com/SrivarsanK/PranRakshak",
+      "liveUrl": null,
+      "npmUrl": null,
+      "stars": 1,
+      "forks": 1,
+      "npmDownloads": null,
+      "commits": 41,
+      "summary": "Wall-mounted offline mine gas-leak pinpointing platform uniting 10Hz ISO C11 ESP32-C3 BLE Mesh nodes, 1D-FVM Taylor-ADE physics solver (0.130m median error), and SHA-256 SQLite WAL blackbox.",
+      "tags": [
+        "ISO C11",
+        "ESP32-C3",
+        "BLE Mesh",
+        "Python",
+        "1D-FVM"
+      ]
+    },
+    "discordbot": {
+      "id": "dsc-discord-bot",
+      "slug": "discordbot",
+      "name": "DSC SRM RMP Discord Bot",
+      "subtitle": "Community Automation & 2FA OCR LeetCode Verifier",
+      "status": "active",
+      "badgeLabel": "PRODUCTION · 164★",
+      "year": "2026",
+      "dates": "Jun 2026 - Present",
+      "role": "Author & Technical Lead",
+      "repoUrl": "https://github.com/SrivarsanK/discordbot",
+      "liveUrl": "https://bot.developerstudents.club",
+      "npmUrl": null,
+      "stars": 164,
+      "forks": 1,
+      "npmDownloads": null,
+      "commits": 142,
+      "summary": "Production Discord bot & web dashboard with 2-factor Tesseract.js OCR + LeetCode API solve verification, Lavalink audio, anti-nuke security, and club leaderboards.",
+      "tags": [
+        "Node.js",
+        "discord.js",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Tesseract OCR"
+      ]
+    },
+    "yara": {
+      "id": "yara",
+      "slug": "yara",
+      "name": "YARA",
+      "subtitle": "Real-Time Public Transit Intelligence",
+      "status": "active",
+      "badgeLabel": "SIH 2026",
+      "year": "2026",
+      "dates": "Aug 2026 - Present",
+      "role": "Core Backend & Systems Engineer",
+      "repoUrl": "https://github.com/SrivarsanK/SIH-inthack-2026",
+      "liveUrl": "https://github.com/SrivarsanK/YARA-mobile",
+      "npmUrl": null,
+      "stars": 4,
+      "forks": 2,
+      "npmDownloads": null,
+      "commits": 160,
+      "summary": "Offline-tolerant transit intelligence streaming FastAPI/MQTT/SSE telemetry with Kalman Filtering verified over 60s GPS dropouts on Chennai MTC GTFS data.",
+      "tags": [
+        "FastAPI",
+        "MQTT",
+        "Kalman Filter",
+        "Astro",
+        "React Native"
+      ]
+    },
+    "nexus-solo": {
+      "id": "nexus-solo",
+      "slug": "nexus-solo",
+      "name": "Nexus Solo",
+      "subtitle": "Multi-Agent AI Creator Command Center",
+      "status": "shipped",
+      "badgeLabel": "AWS AI for Bharat · Semi-Finalist",
+      "year": "2026",
+      "dates": "Feb 2026 - Mar 2026",
+      "role": "AI & Full-Stack Architect",
+      "repoUrl": "https://github.com/SrivarsanK/aws_a4b",
+      "liveUrl": "https://hack2skill.com/event/ai-for-bharat",
+      "npmUrl": null,
+      "stars": 6,
+      "forks": 0,
+      "npmDownloads": null,
+      "commits": 33,
+      "summary": "5-agent LangGraph platform (Content, Trends, Crisis, Brand Deals, Analytics) with Creator DNA voice-matching across 10 Indian languages on AWS.",
+      "tags": [
+        "LangGraph",
+        "LLMs",
+        "Python",
+        "TypeScript",
+        "AWS"
+      ]
+    },
+    "portfolio-wasm-os": {
+      "id": "portfolio-wasm-os",
+      "slug": "portfolio-wasm-os",
+      "name": "Portfolio & Rust/WASM Desktop OS",
+      "subtitle": "Astro 5 Editorial Portfolio + 6-Crate Dioxus WASM Desktop",
+      "status": "active",
+      "badgeLabel": "LIVE · RUST/WASM",
+      "year": "2026",
+      "dates": "May 2026 - Present",
+      "role": "Creator",
+      "repoUrl": "https://github.com/SrivarsanK/SrivarsanK.github.io",
+      "liveUrl": "https://srivarsank.github.io/",
+      "npmUrl": null,
+      "stars": 6,
+      "forks": 0,
+      "npmDownloads": null,
+      "commits": 91,
+      "summary": "Astro 5 + GSAP editorial portfolio paired with a 6-crate Rust/Dioxus client-side WASM desktop OS simulator and 6-hourly GitHub Actions live metric rebuilds.",
+      "tags": [
+        "Rust",
+        "Dioxus",
+        "WASM",
+        "Astro",
+        "GSAP"
+      ]
+    },
+    "autobuddy": {
+      "id": "autobuddy",
+      "slug": "autobuddy",
+      "name": "autobuddy",
+      "subtitle": "Autonomous 24/7 Self-Healing Rust System Daemon",
+      "status": "shipped",
+      "badgeLabel": "RUST · DEVOPS",
+      "year": "2026",
+      "dates": "Apr 2026",
+      "role": "Creator",
+      "repoUrl": "https://github.com/SrivarsanK/autobuddy",
+      "liveUrl": null,
+      "npmUrl": null,
+      "stars": 8,
+      "forks": 1,
+      "npmDownloads": null,
+      "commits": null,
+      "summary": "High-performance Rust + Tokio daemon watching CPU, RAM, disk, service crashes, and dangerous commands 24/7 with Telegram alerting and autonomous self-healing.",
+      "tags": [
+        "Rust",
+        "Tokio",
+        "Linux",
+        "Daemon",
+        "Telegram Bot"
+      ]
+    },
+    "cad-mob": {
+      "id": "cad-mob",
+      "slug": "cad-mob",
+      "name": "CAD-Mob",
+      "subtitle": "Unified Agentic Causal Architecture for Human Mobility",
+      "status": "shipped",
+      "badgeLabel": "RESEARCH · AI/ML",
+      "year": "2026",
+      "dates": "2026",
+      "role": "ML Systems Engineer",
+      "repoUrl": "https://github.com/SrivarsanK/CAD-mob",
+      "liveUrl": null,
+      "npmUrl": null,
+      "stars": 8,
+      "forks": 1,
+      "npmDownloads": null,
+      "commits": null,
+      "summary": "Multi-service mobility intelligence combining LLM reasoning (AgentMove), Causal Inference, and Diffusion Models (ProDiff) for zero-shot next-location prediction and trajectory imputation.",
+      "tags": [
+        "PyTorch",
+        "Causal AI",
+        "Diffusion",
+        "Next.js",
+        "FastAPI"
+      ]
+    },
+    "oralguard": {
+      "id": "oralguard",
+      "slug": "oralguard",
+      "name": "OralGuard (OC-Detect)",
+      "subtitle": "Explainable Oral Cancer Clinical Triage Model",
+      "status": "shipped",
+      "badgeLabel": "HEALTH AI · XAI",
+      "year": "2026",
+      "dates": "Mar 2026",
+      "role": "ML Researcher",
+      "repoUrl": "https://github.com/SrivarsanK/OC-Detect",
+      "liveUrl": null,
+      "npmUrl": null,
+      "stars": 6,
+      "forks": 1,
+      "npmDownloads": null,
+      "commits": null,
+      "summary": "Clinical oral cancer triage with EfficientNet-B4, Monte Carlo Dropout (T=30) uncertainty quantification, 5-transform TTA, 29 clinical features, and Grad-CAM explainability.",
+      "tags": [
+        "PyTorch",
+        "EfficientNet-B4",
+        "Grad-CAM",
+        "Computer Vision"
+      ]
+    },
+    "urjabandhu": {
+      "id": "urjabandhu",
+      "slug": "urjabandhu",
+      "name": "UrjaBandhu",
+      "subtitle": "AI Electricity Optimization & NILM Platform",
+      "status": "shipped",
+      "badgeLabel": "ENERGY AI",
+      "year": "2025",
+      "dates": "2025 - 2026",
+      "role": "AI & Full-Stack Developer",
+      "repoUrl": "https://github.com/SrivarsanK/UrjaBandhu",
+      "liveUrl": "https://urjabandhu.vercel.app",
+      "npmUrl": null,
+      "stars": 6,
+      "forks": 4,
+      "npmDownloads": null,
+      "commits": null,
+      "summary": "Electricity bill optimization platform using Time Series Foundation Models, OCR device identification, and Non-Intrusive Load Monitoring (NILM).",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Time-Series AI",
+        "NILM",
+        "OCR"
+      ]
+    },
+    "mindbridge": {
+      "id": "mindbridge",
+      "slug": "mindbridge",
+      "name": "MindBridge",
+      "subtitle": "Privacy-First Mental Wellness Platform",
+      "status": "shipped",
+      "badgeLabel": "HEALTH TECH",
+      "year": "2026",
+      "dates": "2026",
+      "role": "Full-Stack Developer",
+      "repoUrl": "https://github.com/SrivarsanK/MindBridge",
+      "liveUrl": "https://hackelite-mindbridge.vercel.app",
+      "npmUrl": null,
+      "stars": 8,
+      "forks": 1,
+      "npmDownloads": null,
+      "commits": null,
+      "summary": "Privacy-first mental wellness platform built with Next.js 15, TypeScript, Tailwind CSS, and Clerk authentication.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS"
+      ]
+    },
+    "buziness365": {
+      "id": "buziness365",
+      "slug": "buziness365",
+      "name": "Buziness365 Video Engine",
+      "subtitle": "Programmatic AI Split-Screen Reel Pipeline",
+      "status": "active",
+      "badgeLabel": "MEDIA PIPELINE",
+      "year": "2026",
+      "dates": "Dec 2026",
+      "role": "AI Video Systems Engineer",
+      "repoUrl": null,
+      "liveUrl": null,
+      "npmUrl": null,
+      "stars": 0,
+      "forks": 0,
+      "npmDownloads": null,
+      "commits": null,
+      "summary": "End-to-end programmatic 9:16 editorial reel pipeline combining Remotion, CUDA WhisperX alignment, DeepFilterNet denoising, OpenCV/Norfair face-tracking, DeepLabV3 alpha matting, and FFmpeg LUFS mastering.",
+      "tags": [
+        "Remotion",
+        "WhisperX CUDA",
+        "OpenCV",
+        "FFmpeg",
+        "Python"
+      ]
+    },
+    "hackcelerate-web": {
+      "id": "hackcelerate-web",
+      "slug": "hackcelerate-web",
+      "name": "Hackcelerate & DSC Web Infrastructure",
+      "subtitle": "High-Motion Event & Club Web Platforms",
+      "status": "active",
+      "badgeLabel": "DSC SRM RMP",
+      "year": "2026",
+      "dates": "2026 - Present",
+      "role": "Technical Lead & Co-Builder",
+      "repoUrl": "https://github.com/dsc-srmrmp/web-26-27-latest",
+      "liveUrl": "https://www.hackcelerate.org/",
+      "npmUrl": null,
+      "stars": 4,
+      "forks": 0,
+      "npmDownloads": null,
+      "commits": 311,
+      "summary": "Engineered DSC SRM Ramapuram web stack: hackcelerate.org (Astro 7, GSAP, Lenis, Cloudflare Workers), DSC Portal (283 commits), and IdeaTech.",
+      "tags": [
+        "Astro",
+        "GSAP",
+        "Cloudflare Workers",
+        "TypeScript"
+      ]
+    },
+    "resume-autoupdater": {
+      "id": "resume-autoupdater",
+      "slug": "resume-autoupdater",
+      "name": "Resume Auto-Updater & Version Manager",
+      "subtitle": "Immutable Multi-Track ATS Resume Pipeline",
+      "status": "active",
+      "badgeLabel": "PERSONAL TOOLING",
+      "year": "2026",
+      "dates": "Dec 2026",
+      "role": "Creator",
+      "repoUrl": null,
+      "liveUrl": null,
+      "npmUrl": null,
+      "stars": 0,
+      "forks": 0,
+      "npmDownloads": null,
+      "commits": null,
+      "summary": "Single-source JSON -> Jinja2/Chromium ATS PDF pipeline with SHA-256 immutable version archiving, multi-track variants (Tech, Tech+Leadership), and Git tag releases.",
+      "tags": [
+        "Python",
+        "Jinja2",
+        "Chromium PDF",
+        "SHA-256",
+        "Git"
+      ]
+    },
+    "blindspot": {
+      "id": "blindspot",
+      "slug": "blindspot",
+      "name": "Blindspot",
+      "subtitle": null,
+      "status": "active",
+      "badgeLabel": null,
+      "year": null,
+      "dates": null,
+      "role": null,
+      "repoUrl": "https://github.com/SrivarsanK/synesis",
+      "liveUrl": null,
+      "npmUrl": null,
+      "stars": 2,
+      "forks": 0,
+      "npmDownloads": null,
+      "commits": null,
+      "summary": null,
+      "tags": [
+        "JavaScript"
+      ]
+    }
+  },
+  "achievements": [
+    {
+      "id": "vishwakarma-awards-2026-stage-3",
+      "title": "Stage 3 Qualifier - Vishwakarma Awards 2026-27",
+      "result": "Stage 3 Qualifier",
+      "event": "Vishwakarma Awards 2026-27",
+      "organization": "Maker Bhavan Foundation / IIT Hyderabad",
+      "year": "2026",
+      "projectId": "pranrakshak",
+      "projectSlug": "pranrakshak",
+      "projectName": "PranRakshak",
+      "url": "https://github.com/SrivarsanK/PranRakshak",
+      "eventUrl": "https://www.vishwakarma-awards.org/",
+      "notes": "Team Codemium (VK26-IITH-SM-0275) - advanced to Stage 3 functional prototype with wall-mounted ESP32-C3 BLE Mesh & 1D-FVM mine gas-leak digital twin."
+    },
+    {
+      "id": "guidewire-devtrails-2026-semi-finalist",
+      "title": "Semi-Finalist - Guidewire DEVTrails 2026",
+      "result": "Semi-Finalist",
+      "event": "Guidewire DEVTrails 2026",
+      "organization": "Guidewire Software",
+      "year": "2026",
+      "projectId": "ridesuraksha",
+      "projectSlug": "ridesuraksha",
+      "projectName": "RideSuraksha",
+      "url": "https://github.com/SrivarsanK/RideSuraksha",
+      "eventUrl": "https://www.guidewire.com/resources/blog/developers/guidewire-devtrails-turns-a-university-hackathon-into-a-real-world-build",
+      "notes": "Parametric gig-worker income insurance PWA with XGBoost risk pricing and automated disruption UPI triggers."
+    },
+    {
+      "id": "aws-ai-for-bharat-2026-semi-finalist",
+      "title": "Semi-Finalist - AWS AI for Bharat Hackathon 2026",
+      "result": "Semi-Finalist",
+      "event": "AWS AI for Bharat Hackathon 2026",
+      "organization": "Amazon Web Services & Hack2Skill",
+      "year": "2026",
+      "projectId": "nexus-solo",
+      "projectSlug": "nexus-solo",
+      "projectName": "Nexus Solo",
+      "url": "https://github.com/SrivarsanK/aws_a4b",
+      "eventUrl": "https://hack2skill.com/event/ai-for-bharat",
+      "notes": "5-agent LangGraph creator management platform with Creator DNA voice-matching across 10 Indian languages."
+    },
+    {
+      "id": "indiaai-iisc-cni-2025-16th-place",
+      "title": "16th Place (Final Round) - IndiaAI Impact Gen-AI Hackathon 2025, CNI, IISc Bangalore",
+      "result": "16th Place (Final Round)",
+      "event": "IndiaAI Impact Gen-AI Hackathon 2025, CNI, IISc Bangalore",
+      "organization": "Centre for Networked Intelligence (CNI), IISc Bangalore & IBM Research India",
+      "year": "2025",
+      "projectId": "urjabandhu",
+      "projectSlug": "urjabandhu",
+      "projectName": "UrjaBandhu",
+      "url": "https://github.com/SrivarsanK/UrjaBandhu",
+      "eventUrl": "https://cni.iisc.ac.in/hackathons/gen-AI-2025/",
+      "notes": "Reached the Final Round and placed 16th at the IndiaAI Impact Gen-AI Hackathon 2025 hosted by CNI, IISc Bangalore in partnership with IBM Research India, building UrjaBandhu (AI electricity optimization, NILM, and Time Series Foundation Models)."
+    },
+    {
+      "id": "openhack-iisc-2025-4th-place",
+      "title": "4th Place (Final Round) - OpenHack 2025, IISc Bangalore",
+      "result": "4th Place (Final Round)",
+      "event": "OpenHack Hackathon (Open Day of IISc Bangalore)",
+      "organization": "Indian Institute of Science (IISc) Bangalore",
+      "year": "2025",
+      "projectId": "oralguard",
+      "projectSlug": null,
+      "projectName": "OraCAN",
+      "url": "https://github.com/SrivarsanK/oral-cancer",
+      "eventUrl": "https://unstop.com/hackathons/openhack-2025-indian-institute-of-science-iisc-bangalore-1389475",
+      "notes": "Built OraCAN oral cancer detection prototype at IISc Bangalore Open Day."
+    },
+    {
+      "id": "design-a-thon-2024-1st-place",
+      "title": "1st Place - Design-A-Thon Hackathon, IITM Research Park",
+      "result": "1st Place",
+      "event": "Design-A-Thon Hackathon",
+      "organization": "dVerse Technologies, IITM Research Park",
+      "year": "2024",
+      "projectId": null,
+      "projectSlug": null,
+      "projectName": "Design-A-Thon Winner",
+      "url": "https://lnkd.in/p/g4Mq_xzf",
+      "eventUrl": null,
+      "notes": "Won 1st Place at dVerse Technologies Design-A-Thon hosted at IIT Madras Research Park."
+    }
+  ],
+  "leadership": [
+    {
+      "id": "dsc-srm-ramapuram-tech-lead",
+      "role": "Technical Lead",
+      "organization": "Developer Students Club (DSC), SRM IST Ramapuram",
+      "dates": "2026 - Present",
+      "status": "active",
+      "impact": "Authored 164★ DSC Discord Bot (Node.js, PostgreSQL, Tesseract OCR); engineered DSC Portal (283 commits), IdeaTech, and hackcelerate.org.",
+      "links": [
+        {
+          "label": "DSC Discord Bot",
+          "url": "https://github.com/SrivarsanK/discordbot"
+        },
+        {
+          "label": "DSC Portal",
+          "url": "https://github.com/dsc-srmrmp/web-26-27-latest"
+        },
+        {
+          "label": "IdeaTech",
+          "url": "https://ideatech-dsc.vercel.app/"
+        },
+        {
+          "label": "hackcelerate.org",
+          "url": "https://www.hackcelerate.org/"
+        }
+      ]
+    },
+    {
+      "id": "hackcelerate-26-organizer",
+      "role": "Organizer",
+      "organization": "Hackcelerate '26",
+      "dates": "Jan 2026",
+      "status": "completed",
+      "impact": "Organized 24-hour national hackathon with 3,700+ participants, 150+ shipped projects, 6 tracks, and INR 1,00,000+ prize pool.",
+      "links": [
+        {
+          "label": "hackcelerate.org",
+          "url": "https://www.hackcelerate.org/"
+        }
+      ]
+    },
+    {
+      "id": "dev-summit-26-co-organizer",
+      "role": "Co-organizer",
+      "organization": "DEV SUMMIT '26",
+      "dates": "Oct 2026",
+      "status": "completed",
+      "impact": "Co-organized 4-track industry technology summit spanning AI, cybersecurity, networking, and emerging hardware.",
+      "links": [
+        {
+          "label": "Event Post",
+          "url": "https://lnkd.in/p/g85pPBmD"
+        }
+      ]
+    },
+    {
+      "id": "technorally-2-coordinator",
+      "role": "Student Coordinator",
+      "organization": "Technorally 2.0",
+      "dates": "Sep 2026",
+      "status": "completed",
+      "impact": "Coordinated 3-round technical competition (GeoGuessr, Tech Arena, Debugging), managing logistics and scoring.",
+      "links": [
+        {
+          "label": "Event Post",
+          "url": "https://lnkd.in/p/gAxyk7Fe"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "Languages",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "ridesuraksha",
+        "yara",
+        "nexus-solo",
+        "portfolio-wasm-os",
+        "cad-mob",
+        "mindbridge",
+        "urjabandhu",
+        "hackcelerate-web"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "Languages",
+      "proficiency": "Core",
+      "projects": [
+        "pranrakshak",
+        "ridesuraksha",
+        "yara",
+        "nexus-solo",
+        "oralguard",
+        "cad-mob",
+        "buziness365",
+        "resume-autoupdater"
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "Languages",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "dsc-discord-bot",
+        "autobuddy",
+        "yara"
+      ]
+    },
+    {
+      "id": "c-iso-c11",
+      "name": "C (ISO C11)",
+      "category": "Languages",
+      "proficiency": "Proficient",
+      "projects": [
+        "pranrakshak"
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "category": "Languages",
+      "proficiency": "Proficient",
+      "projects": []
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "category": "Languages",
+      "proficiency": "Proficient",
+      "projects": [
+        "portfolio-wasm-os",
+        "autobuddy"
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "Languages",
+      "proficiency": "Working",
+      "projects": []
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "Languages",
+      "proficiency": "Core",
+      "projects": [
+        "pranrakshak",
+        "dsc-discord-bot",
+        "nexus-solo"
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "Frontend & Mobile",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "yara",
+        "ridesuraksha",
+        "mindbridge",
+        "buziness365"
+      ]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "category": "Frontend & Mobile",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "ridesuraksha",
+        "cad-mob",
+        "mindbridge",
+        "urjabandhu"
+      ]
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "category": "Frontend & Mobile",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "portfolio-wasm-os",
+        "yara",
+        "hackcelerate-web"
+      ]
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "category": "Frontend & Mobile",
+      "proficiency": "Proficient",
+      "projects": [
+        "glide"
+      ]
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "category": "Frontend & Mobile",
+      "proficiency": "Proficient",
+      "projects": [
+        "glide"
+      ]
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "category": "Frontend & Mobile",
+      "proficiency": "Proficient",
+      "projects": [
+        "yara"
+      ]
+    },
+    {
+      "id": "tailwindcss",
+      "name": "Tailwind CSS",
+      "category": "Frontend & Mobile",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "ridesuraksha",
+        "portfolio-wasm-os",
+        "mindbridge",
+        "hackcelerate-web"
+      ]
+    },
+    {
+      "id": "gsap-lenis",
+      "name": "GSAP & Lenis",
+      "category": "Frontend & Mobile",
+      "proficiency": "Proficient",
+      "projects": [
+        "glide",
+        "portfolio-wasm-os",
+        "hackcelerate-web"
+      ]
+    },
+    {
+      "id": "dioxus-wasm",
+      "name": "Dioxus & WebAssembly (WASM)",
+      "category": "Systems, Compilers & Embedded",
+      "proficiency": "Proficient",
+      "projects": [
+        "portfolio-wasm-os"
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "Backend & Real-Time APIs",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "dsc-discord-bot",
+        "nexus-solo"
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "category": "Backend & Real-Time APIs",
+      "proficiency": "Proficient",
+      "projects": [
+        "dsc-discord-bot",
+        "cad-mob"
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "Backend & Real-Time APIs",
+      "proficiency": "Core",
+      "projects": [
+        "pranrakshak",
+        "ridesuraksha",
+        "yara",
+        "cad-mob"
+      ]
+    },
+    {
+      "id": "realtime-protocols",
+      "name": "WebSockets, MQTT & SSE",
+      "category": "Backend & Real-Time APIs",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "pranrakshak",
+        "yara"
+      ]
+    },
+    {
+      "id": "discordjs",
+      "name": "discord.js & Lavalink",
+      "category": "Backend & Real-Time APIs",
+      "proficiency": "Core",
+      "projects": [
+        "dsc-discord-bot"
+      ]
+    },
+    {
+      "id": "langgraph-agents",
+      "name": "LangGraph & Multi-Agent LLMs",
+      "category": "AI, Agents & ML",
+      "proficiency": "Core",
+      "projects": [
+        "nexus-solo",
+        "cad-mob"
+      ]
+    },
+    {
+      "id": "mcp",
+      "name": "Model Context Protocol (MCP)",
+      "category": "AI, Agents & ML",
+      "proficiency": "Core",
+      "projects": [
+        "glide"
+      ]
+    },
+    {
+      "id": "pytorch-cv",
+      "name": "PyTorch & Computer Vision",
+      "category": "AI, Agents & ML",
+      "proficiency": "Proficient",
+      "projects": [
+        "oralguard",
+        "cad-mob",
+        "buziness365"
+      ]
+    },
+    {
+      "id": "xgboost-ml",
+      "name": "XGBoost & Applied ML",
+      "category": "AI, Agents & ML",
+      "proficiency": "Proficient",
+      "projects": [
+        "ridesuraksha",
+        "urjabandhu"
+      ]
+    },
+    {
+      "id": "ocr-tesseract",
+      "name": "Tesseract.js OCR",
+      "category": "AI, Agents & ML",
+      "proficiency": "Proficient",
+      "projects": [
+        "dsc-discord-bot",
+        "urjabandhu"
+      ]
+    },
+    {
+      "id": "ast-cst-compilers",
+      "name": "AST/CST Tooling (Babel, Recast, PostCSS)",
+      "category": "Systems, Compilers & Embedded",
+      "proficiency": "Core",
+      "projects": [
+        "glide"
+      ]
+    },
+    {
+      "id": "esp32-ble-mesh",
+      "name": "ESP32-C3 & BLE Mesh",
+      "category": "Systems, Compilers & Embedded",
+      "proficiency": "Proficient",
+      "projects": [
+        "pranrakshak"
+      ]
+    },
+    {
+      "id": "physics-kalman",
+      "name": "1D-FVM Physics Simulation & Kalman Filtering",
+      "category": "Systems, Compilers & Embedded",
+      "proficiency": "Proficient",
+      "projects": [
+        "pranrakshak",
+        "yara"
+      ]
+    },
+    {
+      "id": "linux-daemons",
+      "name": "Linux Systems & Tokio Daemons",
+      "category": "Systems, Compilers & Embedded",
+      "proficiency": "Proficient",
+      "projects": [
+        "autobuddy"
+      ]
+    },
+    {
+      "id": "edge-impulse",
+      "name": "Edge Impulse (Embedded ML)",
+      "category": "Systems, Compilers & Embedded",
+      "proficiency": "Working",
+      "projects": []
+    },
+    {
+      "id": "postgresql-drizzle",
+      "name": "PostgreSQL & Drizzle ORM",
+      "category": "Databases, Cloud & DevOps",
+      "proficiency": "Core",
+      "projects": [
+        "dsc-discord-bot",
+        "nexus-solo"
+      ]
+    },
+    {
+      "id": "sqlite-wal",
+      "name": "SQLite (WAL & Tamper-Evident Logs)",
+      "category": "Databases, Cloud & DevOps",
+      "proficiency": "Core",
+      "projects": [
+        "pranrakshak"
+      ]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "Databases, Cloud & DevOps",
+      "proficiency": "Proficient",
+      "projects": []
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "Databases, Cloud & DevOps",
+      "proficiency": "Proficient",
+      "projects": [
+        "nexus-solo"
+      ]
+    },
+    {
+      "id": "supabase-convex",
+      "name": "Supabase & Convex",
+      "category": "Databases, Cloud & DevOps",
+      "proficiency": "Proficient",
+      "projects": [
+        "ridesuraksha"
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "category": "Databases, Cloud & DevOps",
+      "proficiency": "Proficient",
+      "projects": [
+        "nexus-solo"
+      ]
+    },
+    {
+      "id": "cloudflare-workers",
+      "name": "Cloudflare Workers & Email Routing",
+      "category": "Databases, Cloud & DevOps",
+      "proficiency": "Proficient",
+      "projects": [
+        "glide",
+        "hackcelerate-web"
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "Databases, Cloud & DevOps",
+      "proficiency": "Core",
+      "projects": [
+        "ridesuraksha",
+        "yara",
+        "nexus-solo"
+      ]
+    },
+    {
+      "id": "git-github-actions",
+      "name": "Git & GitHub Actions (CI/CD)",
+      "category": "Databases, Cloud & DevOps",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "portfolio-wasm-os",
+        "hackcelerate-web",
+        "resume-autoupdater"
+      ]
+    },
+    {
+      "id": "vite-vitest-playwright",
+      "name": "Vite, Vitest, Playwright & pytest",
+      "category": "Testing & Developer Tooling",
+      "proficiency": "Core",
+      "projects": [
+        "glide",
+        "pranrakshak"
+      ]
+    },
+    {
+      "id": "dsa-oop",
+      "name": "Data Structures, Algorithms & OOP",
+      "category": "Testing & Developer Tooling",
+      "proficiency": "Core",
+      "projects": [
+        "dsc-discord-bot"
+      ]
+    },
+    {
+      "id": "remotion-ffmpeg-media",
+      "name": "Remotion, FFmpeg, WhisperX & Motion Pipelines",
+      "category": "Media & Creative Engineering",
+      "proficiency": "Proficient",
+      "projects": [
+        "buziness365",
+        "glide"
+      ]
+    },
+    {
+      "id": "figma-ui",
+      "name": "Figma & Design Systems",
+      "category": "Media & Creative Engineering",
+      "proficiency": "Proficient",
+      "projects": [
+        "glide",
+        "hackcelerate-web",
+        "portfolio-wasm-os"
+      ]
+    }
+  ]
+}

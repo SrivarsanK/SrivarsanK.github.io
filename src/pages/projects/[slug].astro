@@ -33,14 +33,24 @@ const schema = {
       <h1>{project.name}</h1>
       <p class="case-lede">{project.summary}</p>
       <div class="case-actions">
-        {project.live && <a class="btn btn-solid" href={project.live}>Open the live site <span aria-hidden="true">↗</span></a>}
-        {!project.private && <a class:list={['btn', project.live ? 'btn-line' : 'btn-solid']} href={project.repository}>Read the source <span aria-hidden="true">↗</span></a>}
+        {project.live && <a class="btn btn-solid" href={project.live} target="_blank" rel="noopener noreferrer">Open the live site <span aria-hidden="true">↗</span></a>}
+        {!project.private && <a class:list={['btn', project.live ? 'btn-line' : 'btn-solid']} href={project.repository} target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">↗</span></a>}
+        {project.npmUrl && <a class="btn btn-line" href={project.npmUrl} target="_blank" rel="noopener noreferrer">npm package <span aria-hidden="true">↗</span></a>}
+        {project.secondaryUrl && <a class="btn btn-line" href={project.secondaryUrl} target="_blank" rel="noopener noreferrer">{project.secondaryLabel || 'Related link'} <span aria-hidden="true">↗</span></a>}
       </div>
       <dl class="case-facts">
         <div><dt>GitHub</dt><dd><Stars project={project} /></dd></div>
         <div><dt>Rank</dt><dd>#{rank} of {projects.length} by stars</dd></div>
+        {project.npmDownloads && <div><dt>npm</dt><dd>{project.npmDownloads.toLocaleString('en-US')}+ downloads</dd></div>}
         <div><dt>Started</dt><dd>{monthLabel(project.started)}</dd></div>
-        <div><dt>Built for</dt><dd>{project.context}</dd></div>
+        <div>
+          <dt>Built for</dt>
+          <dd>
+            {project.eventUrl
+              ? <a class="ink-link" href={project.eventUrl} target="_blank" rel="noopener noreferrer">{project.context} <span aria-hidden="true">↗</span></a>
+              : project.context}
+          </dd>
+        </div>
       </dl>
     </header>
     <div class="case-shot" data-enter><ProjectArt project={project} describe eager /></div>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Socials from '../components/Socials.astro';
-import { profile, ageOn, studyLabel } from '../data/portfolio.js';
+import { profile, ageOn, studyLabel, awards, leadership, kbMetrics, education } from '../data/portfolio.js';
 
 const now = new Date();
 const age = ageOn(now);
@@ -18,7 +18,8 @@ const schema = {
     jobTitle: profile.title,
     // Age, not birth date: the page states it, the structured data does not need it.
     affiliation: { '@type': 'CollegeOrUniversity', name: 'SRM Institute of Science and Technology, Ramapuram' },
-    knowsAbout: ['Compiler design', 'Abstract syntax trees', 'Artificial intelligence', 'Open source', 'Developer tools', 'Full-stack development'],
+    knowsAbout: ['Compiler design', 'Abstract syntax trees', 'Artificial intelligence', 'Embedded systems', 'Open source', 'Developer tools', 'Full-stack development'],
+    award: awards.map((item) => item.title),
     sameAs: [profile.github, profile.x, profile.linkedin],
   },
 };
@@ -41,6 +42,8 @@ const schema = {
           <div><dt>Studying</dt><dd>{profile.course}</dd></div>
           <div><dt>College</dt><dd>SRMIST Ramapuram, Chennai</dd></div>
           <div><dt>Batch</dt><dd>{start}–{end}, {studyLabel(now)}</dd></div>
+          <div><dt>CGPA</dt><dd>{education.cgpa}</dd></div>
+          <div><dt>Open source</dt><dd>{kbMetrics.totalStars}+ GitHub stars · {kbMetrics.publicRepos} public repos</dd></div>
           <div><dt>Looking for</dt><dd>Internships and open-source work</dd></div>
         </dl>
 
@@ -48,10 +51,33 @@ const schema = {
         <p><a href="/projects/glide/">Glide</a>, my most-starred project, began with a simple wish: drag a button in the browser and have the change land in the source file. Doing that honestly means parsing the code into a syntax tree, editing the tree, and printing it back without disturbing anyone’s formatting or comments. That is a compiler pass in everything but name, and it’s how I fell for compiler design. Lexers, parsers and transforms are now what I read about for fun, so if you ask me about ASTs, budget some extra time.</p>
 
         <h2>What else I build</h2>
-        <p>A lot of my projects start at a hackathon and refuse to stay a demo: <a href="/projects/ridesuraksha/">RideSuraksha</a>, income insurance that pays delivery workers when the weather stops work; <a href="/projects/nexus-solo/">Nexus Solo</a>, five AI agents that run a creator’s content, deals and analytics; <a href="/projects/yara/">YARA</a>, a public transit platform from Smart India Hackathon 2026; and <a href="/projects/blindspot/">Blindspot</a>, a Rust console that follows money-mule chains through payment streams.</p>
+        <p>A lot of my projects start at a hackathon or lab bench and refuse to stay a demo: <a href="/projects/pranrakshak/">PranRakshak</a>, an offline ESP32-C3 BLE Mesh and 1D-FVM mine gas-leak digital twin (Stage 3, Vishwakarma Awards 2026–27); <a href="/projects/ridesuraksha/">RideSuraksha</a>, parametric income insurance for gig delivery workers (Semi-Finalist, Guidewire DEVTrails 2026); <a href="/projects/nexus-solo/">Nexus Solo</a>, five LangGraph AI agents for creators (Semi-Finalist, AWS AI for Bharat 2026); <a href="/projects/yara/">YARA</a>, a public transit platform from Smart India Hackathon 2026; <a href="/projects/urjabandhu/">UrjaBandhu</a>, an electricity optimization &amp; NILM engine (16th Place Final Round, IndiaAI Impact Gen-AI 2025 at CNI, IISc Bangalore); and <a href="/projects/blindspot/">Blindspot</a>, a Rust console that follows money-mule chains through payment streams.</p>
 
-        <h2>Developer Students Club</h2>
-        <p>I’m a Technical Lead at DSC SRMIST Ramapuram.</p>
+        <h2>Recognition &amp; awards</h2>
+        <ul class="about-list">
+          {awards.map((item) => (
+            <li>
+              <strong>{item.result}</strong> —{' '}
+              {item.eventUrl
+                ? <a href={item.eventUrl} target="_blank" rel="noopener noreferrer">{item.event}</a>
+                : item.url
+                  ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.event}</a>
+                  : item.event}{' '}
+              ({item.organization}, {item.year})
+              {item.projectSlug && <> · <a href={'/projects/' + item.projectSlug + '/'}>{item.projectName}</a></>}
+              {!item.projectSlug && item.projectName && item.url && item.eventUrl && <> · <a href={item.url} target="_blank" rel="noopener noreferrer">{item.projectName}</a></>}
+            </li>
+          ))}
+        </ul>
+
+        <h2>Developer Students Club &amp; leadership</h2>
+        <ul class="about-list">
+          {leadership.map((item) => (
+            <li>
+              <strong>{item.role}, {item.organization}</strong> ({item.dates}) — {item.impact}
+            </li>
+          ))}
+        </ul>
 
         <h2>Open to internships</h2>
         <p>I’m looking for internships and open-source work in AI, developer tools, compilers and full-stack engineering. If you’re hiring from the {end} batch, <a href="/#contact">send me a message</a> and I’ll reply by email, résumé included.</p>

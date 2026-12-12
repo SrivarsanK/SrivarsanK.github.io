@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import Stars from '../components/Stars.astro';
 import Socials from '../components/Socials.astro';
-import { profile, projects, skillGroups, usedIn, monthLabel } from '../data/portfolio.js';
+import { profile, projects, skillGroups, usedIn, monthLabel, awards, leadership, kbMetrics, education } from '../data/portfolio.js';
 
 const home = new URL('/', Astro.site).href;
 const schema = {
@@ -24,7 +24,8 @@ const schema = {
         image: new URL('/media/srivarsan-hero.webp', Astro.site).href,
         description: profile.description,
         jobTitle: profile.title,
-        knowsAbout: ['Open source', 'Compiler design', ...skillGroups.flatMap((group) => group.skills)],
+        knowsAbout: ['Open source', 'Compiler design', 'Embedded systems', 'Agentic AI', ...skillGroups.flatMap((group) => group.skills)],
+        award: awards.map((item) => item.title),
         homeLocation: { '@type': 'Place', name: 'Chennai, India' },
         sameAs: [profile.linkedin, profile.github, profile.x],
         affiliation: { '@type': 'CollegeOrUniversity', name: 'SRM Institute of Science and Technology, Ramapuram' },
@@ -34,7 +35,8 @@ const schema = {
 };
 
 const totalStars = projects.reduce((sum, project) => sum + project.stars, 0);
-const publicRepos = projects.filter((project) => !project.private).length;
+const displayStars = Math.max(kbMetrics.totalStars, totalStars);
+const displayRepos = Math.max(kbMetrics.publicRepos, projects.filter((project) => !project.private).length);
 // Most-used first, so a recruiter's eye lands on the skills with the most proof behind them.
 const byUse = (skills) => [...skills].sort((a, b) => usedIn(b).length - usedIn(a).length);
 
@@ -79,9 +81,9 @@ const route = path.map((_, i) => (i === 0
               <Socials buttons />
             </div>
             <dl class="notes" data-hero-copy>
-              <div><dt>Open source</dt><dd>{totalStars} GitHub stars<br/>across {publicRepos} public repos</dd></div>
-              <div><dt>Community</dt><dd>Technical Lead<br/>Developer Students Club</dd></div>
-              <div><dt>Focus</dt><dd>Developer tools<br/>Agentic AI · Edge AI</dd></div>
+              <div><dt>Open source</dt><dd>{displayStars}+ GitHub stars<br/>across {displayRepos} public repos</dd></div>
+              <div><dt>Community</dt><dd>Technical Lead, DSC<br/>Hackcelerate ’26 · DEV SUMMIT ’26</dd></div>
+              <div><dt>Academic</dt><dd>B.Tech AI · CGPA {education.cgpa}<br/>Dev tools · AI · Embedded</dd></div>
             </dl>
           </div>
           <div class="route-preview-wrap" data-hero-copy data-route-preview>
@@ -158,6 +160,61 @@ const route = path.map((_, i) => (i === 0
             </li>
           ))}
         </ol>
+      </div>
+      <div class="ledger-grid">
+        <section class="ledger-sheet" data-ledger aria-labelledby="awards-title">
+          <header class="ledger-head">
+            <h3 id="awards-title">Recognition &amp; <em>awards</em></h3>
+            <span class="ledger-count">{awards.length} verified</span>
+          </header>
+          <ol class="ledger-list">
+            {awards.map((item) => (
+              <li>
+                <div class="ledger-row">
+                  <span class="ledger-badge">{item.result}</span>
+                  <span class="ledger-date">{item.year}</span>
+                </div>
+                <strong class="ledger-title">
+                  {item.eventUrl
+                    ? <a href={item.eventUrl} target="_blank" rel="noopener noreferrer">{item.event} <span aria-hidden="true">↗</span></a>
+                    : item.url
+                      ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.event} <span aria-hidden="true">↗</span></a>
+                      : item.event}
+                </strong>
+                <p class="ledger-meta">
+                  {item.organization}
+                  {item.projectSlug && <> · <a class="ink-link" href={'/projects/' + item.projectSlug + '/'}>{item.projectName}</a></>}
+                  {!item.projectSlug && item.projectName && item.url && item.eventUrl && <> · <a class="ink-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.projectName}</a></>}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section class="ledger-sheet" data-ledger aria-labelledby="leadership-title">
+          <header class="ledger-head">
+            <h3 id="leadership-title">Leadership &amp; <em>community</em></h3>
+            <span class="ledger-count">{leadership.length} roles</span>
+          </header>
+          <ol class="ledger-list">
+            {leadership.map((item) => (
+              <li>
+                <div class="ledger-row">
+                  <span class="ledger-badge">{item.role}</span>
+                  <span class="ledger-date">{item.dates}</span>
+                </div>
+                <strong class="ledger-title">{item.organization}</strong>
+                <p class="ledger-meta">{item.impact}</p>
+                {item.links?.length > 0 && (
+                  <div class="ledger-links">
+                    {item.links.map((link) => (
+                      <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a>
+                    ))}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
     </section>
 
@@ -270,6 +327,7 @@ const route = path.map((_, i) => (i === 0
       // Each screenshot lands crumpled and smooths flat as its card drops in.
       ScrollTrigger.batch('[data-print] [data-paper]', { start: 'top 92%', once: true, onEnter: (batch) => batch.forEach((shot, i) => uncrumple(gsap, shot as HTMLElement, i * 0.07)) });
       enter('[data-folder]', { opacity: 0, y: 64 });
+      enter('[data-ledger]', { opacity: 0, y: 28 });
       enter('[data-note]', { opacity: 0, scale: 0.7, rotation: 12 }, { duration: 0.6, ease: 'back.out(2)' });
 
       // The route draws itself as the reader scrolls, and each stop lands as the line reaches it.
