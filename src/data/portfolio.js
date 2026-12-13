@@ -30,6 +30,7 @@ export const profile = {
   github: kbSync.identity?.links?.github ?? 'https://github.com/SrivarsanK',
   linkedin: kbSync.identity?.links?.linkedin ?? 'https://www.linkedin.com/in/ksrivarsan/',
   x: kbSync.identity?.links?.x ?? 'https://x.com/KSrivarsan',
+  buyMeACoffee: kbSync.identity?.links?.buyMeACoffee ?? 'https://buymeacoffee.com/srivarsank',
   email: 'srivarsankannan@gmail.com',
   title: 'AI, Systems & Full-Stack Developer',
   description: `Srivarsan K is an open-source AI, systems, and full-stack developer studying B.Tech AI (CGPA ${education.cgpa}) at SRMIST Chennai. Creator of Glide (${kbMetrics.glideStars}★, ${fmtNum(kbMetrics.glideNpmDownloads)}+ npm). Builds in TypeScript, Python, C and Rust.`,
@@ -65,6 +66,7 @@ export const socials = [
   ['X', profile.x, '@KSrivarsan'],
   ['LinkedIn', profile.linkedin, 'Srivarsan K'],
   ['Email', 'mailto:' + profile.email, profile.email],
+  ['Buy Me a Coffee', profile.buyMeACoffee, 'Support my work'],
 ];
 
 const glideKb = kbProjects.glide ?? {};

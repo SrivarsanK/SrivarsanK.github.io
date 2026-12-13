@@ -27,7 +27,7 @@ const schema = {
         knowsAbout: ['Open source', 'Compiler design', 'Embedded systems', 'Agentic AI', ...skillGroups.flatMap((group) => group.skills)],
         award: awards.map((item) => item.title),
         homeLocation: { '@type': 'Place', name: 'Chennai, India' },
-        sameAs: [profile.linkedin, profile.github, profile.x],
+        sameAs: [profile.linkedin, profile.github, profile.x, profile.buyMeACoffee],
         affiliation: { '@type': 'CollegeOrUniversity', name: 'SRM Institute of Science and Technology, Ramapuram' },
       },
     },
@@ -225,7 +225,7 @@ const route = path.map((_, i) => (i === 0
     <section class="contact-strip" id="contact" data-contact aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Let’s build <em>something.</em></h2>
-        <p>Hiring, open source, or want my résumé? Send a message and I’ll reply by email.</p>
+        <p>Hiring, open source, or want my résumé? Send a message and I’ll reply by email, or <a class="ink-link" href={profile.buyMeACoffee} target="_blank" rel="noopener noreferrer">buy me a coffee</a> to support my open-source work.</p>
         <Socials buttons />
       </div>
       <!-- shortcut: FormSubmit relays to the inbox from a static page; swap the address for its random alias after activation, or host api/contact.rs if you need full control. -->

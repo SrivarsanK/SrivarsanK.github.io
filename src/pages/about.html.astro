@@ -20,7 +20,7 @@ const schema = {
     affiliation: { '@type': 'CollegeOrUniversity', name: 'SRM Institute of Science and Technology, Ramapuram' },
     knowsAbout: ['Compiler design', 'Abstract syntax trees', 'Artificial intelligence', 'Embedded systems', 'Open source', 'Developer tools', 'Full-stack development'],
     award: awards.map((item) => item.title),
-    sameAs: [profile.github, profile.x, profile.linkedin],
+    sameAs: [profile.github, profile.x, profile.linkedin, profile.buyMeACoffee],
   },
 };
 ---
@@ -84,7 +84,7 @@ const schema = {
         </ul>
 
         <h2>Open to internships</h2>
-        <p>I’m looking for internships and open-source work in AI, developer tools, compilers and full-stack engineering. If you’re hiring from the {end} batch, <a href="/#contact">send me a message</a> and I’ll reply by email, résumé included.</p>
+        <p>I’m looking for internships and open-source work in AI, developer tools, compilers and full-stack engineering. If you’re hiring from the {end} batch, <a href="/#contact">send me a message</a> and I’ll reply by email, résumé included. If my open-source work has saved you time, you can also <a class="ink-link" href={profile.buyMeACoffee} target="_blank" rel="noopener noreferrer">buy me a coffee</a>.</p>
         <Socials buttons />
       </div>
       <img class="about-art" src="/media/srivarsan-hero-small.webp" width="460" height="575" alt="Portrait of Srivarsan K" decoding="async" />

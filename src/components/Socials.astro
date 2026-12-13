@@ -9,17 +9,29 @@ const icons = {
   X: '<path d="M4 4l11.7 16H20L8.3 4z"/><path d="M4 20l6.8-6.8M20 4l-6.8 6.8"/>',
   LinkedIn: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
   Email: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  'Buy Me a Coffee': '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
 };
 ---
 {buttons
   ? <div class="socials">
       {socials.map(([label, href, handle]) => (
-        <a class="social" href={href} aria-label={label + ': ' + handle} rel={href.startsWith('mailto:') ? undefined : 'me'}>
+        <a
+          class="social"
+          href={href}
+          aria-label={label + ': ' + handle}
+          target={href.startsWith('mailto:') ? undefined : '_blank'}
+          rel={href.startsWith('mailto:') ? undefined : 'me noopener noreferrer'}
+        >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={icons[label]} />
           <span class="social-text" aria-hidden="true"><span>{handle}</span></span>
         </a>
       ))}
     </div>
   : socials.map(([label, href]) => (
-      <a class={linkClass} rel={href.startsWith('mailto:') ? undefined : 'me'} href={href}>{label} <span aria-hidden="true">↗</span></a>
+      <a
+        class={linkClass}
+        target={href.startsWith('mailto:') ? undefined : '_blank'}
+        rel={href.startsWith('mailto:') ? undefined : 'me noopener noreferrer'}
+        href={href}
+      >{label} <span aria-hidden="true">↗</span></a>
     ))}
