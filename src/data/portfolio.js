@@ -3,6 +3,50 @@ import kbSync from './kb-sync.json';
 const kbProjects = kbSync.projects ?? {};
 const fmtNum = (n) => Number(n || 0).toLocaleString('en-US');
 
+const headers = {
+  Accept: 'application/vnd.github+json',
+  'User-Agent': 'SrivarsanK-portfolio',
+  ...(process.env.GITHUB_TOKEN && { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN }),
+};
+
+const fetchJson = async (url, reqHeaders = { 'User-Agent': 'SrivarsanK-portfolio' }) => {
+  try {
+    const res = await fetch(url, { headers: reqHeaders });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+};
+
+// Fetch live GitHub profile/repo stats and @srivarsank/glide npm metrics at build time (6h cron),
+// falling back gracefully to kb-sync.json when offline or rate-limited.
+const todayIso = new Date().toISOString().slice(0, 10);
+const [liveUser, liveOwnedRepos, liveNpmLatest, liveNpmDownloads] = await Promise.all([
+  fetchJson('https://api.github.com/users/SrivarsanK', headers),
+  fetchJson('https://api.github.com/users/SrivarsanK/repos?per_page=100&type=owner', headers),
+  fetchJson('https://registry.npmjs.org/%40srivarsank%2Fglide/latest'),
+  fetchJson(`https://api.npmjs.org/downloads/range/2025-01-01:${todayIso}/%40srivarsank%2Fglide`),
+]);
+
+const liveReposArr = Array.isArray(liveOwnedRepos) ? liveOwnedRepos : null;
+const liveRepoByName = new Map(
+  (liveReposArr ?? []).map((repo) => [String(repo.name || '').toLowerCase(), repo])
+);
+const liveGlide = liveRepoByName.get('glide');
+const liveBot = liveRepoByName.get('discordbot');
+const liveNpmTotal = Array.isArray(liveNpmDownloads?.downloads)
+  ? liveNpmDownloads.downloads.reduce((sum, row) => sum + Number(row.downloads || 0), 0)
+  : null;
+const liveTotalStars = liveReposArr
+  ? liveReposArr.reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0)
+  : null;
+const liveNonForkStars = liveReposArr
+  ? liveReposArr.filter((r) => !r.fork).reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0)
+  : null;
+const liveForkStars = liveReposArr
+  ? liveReposArr.filter((r) => r.fork).reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0)
+  : null;
+
 export const education = {
   institution: kbSync.identity?.education?.institution ?? 'SRM Institute of Science & Technology (Ramapuram)',
   degree: kbSync.identity?.education?.degree ?? 'B.Tech Artificial Intelligence',
@@ -11,15 +55,15 @@ export const education = {
 };
 
 export const kbMetrics = {
-  publicRepos: kbSync.identity?.metrics?.publicRepos ?? 61,
-  followers: kbSync.identity?.metrics?.followers ?? 49,
-  totalStars: kbSync.identity?.metrics?.totalStars ?? 621,
-  nonForkStars: kbSync.identity?.metrics?.nonForkStars ?? 406,
-  forkStars: kbSync.identity?.metrics?.forkStars ?? 215,
-  glideStars: kbSync.identity?.metrics?.glideStars ?? 230,
-  glideForks: kbSync.identity?.metrics?.glideForks ?? 11,
-  glideNpmDownloads: kbSync.identity?.metrics?.glideNpmDownloads ?? 2868,
-  dscBotStars: kbSync.identity?.metrics?.dscBotStars ?? 164,
+  publicRepos: liveUser?.public_repos ?? kbSync.identity?.metrics?.publicRepos ?? 61,
+  followers: liveUser?.followers ?? kbSync.identity?.metrics?.followers ?? 51,
+  totalStars: liveTotalStars ?? kbSync.identity?.metrics?.totalStars ?? 626,
+  nonForkStars: liveNonForkStars ?? kbSync.identity?.metrics?.nonForkStars ?? 408,
+  forkStars: liveForkStars ?? kbSync.identity?.metrics?.forkStars ?? 218,
+  glideStars: liveGlide?.stargazers_count ?? kbSync.identity?.metrics?.glideStars ?? 232,
+  glideForks: liveGlide?.forks_count ?? kbSync.identity?.metrics?.glideForks ?? 12,
+  glideNpmDownloads: liveNpmTotal ?? kbSync.identity?.metrics?.glideNpmDownloads ?? 2921,
+  dscBotStars: liveBot?.stargazers_count ?? kbSync.identity?.metrics?.dscBotStars ?? 168,
 };
 
 export const awards = kbSync.achievements ?? [];
@@ -70,8 +114,8 @@ export const socials = [
 ];
 
 const glideKb = kbProjects.glide ?? {};
-const glideVersion = glideKb.badgeLabel || 'v3.1.1';
-const glideNpm = fmtNum(glideKb.npmDownloads ?? kbMetrics.glideNpmDownloads);
+const glideVersion = liveNpmLatest?.version ? `v${liveNpmLatest.version}` : (glideKb.badgeLabel || 'v3.1.1');
+const glideNpm = fmtNum(kbMetrics.glideNpmDownloads);
 
 // `started` is the month the repository was created; it orders the path section.
 // Each project has a 1200x750 screenshot of it running locally at public/media/projects/<slug>.webp; `shot` is its alt text.
@@ -79,8 +123,8 @@ const glideNpm = fmtNum(glideKb.npmDownloads ?? kbMetrics.glideNpmDownloads);
 const catalogue = [
   {
     slug: 'glide',
-    stars: glideKb.stars ?? 230,
-    npmDownloads: glideKb.npmDownloads ?? kbMetrics.glideNpmDownloads,
+    stars: kbMetrics.glideStars,
+    npmDownloads: kbMetrics.glideNpmDownloads,
     npmUrl: glideKb.npmUrl ?? 'https://www.npmjs.com/package/@srivarsank/glide',
     shot: 'The Glide editor open on a test site, with the layers tree, a live canvas and the properties panel',
     name: 'Glide',
@@ -253,10 +297,14 @@ export const skillGroups = [
   { name: 'Systems & infra', skills: ['PostgreSQL', 'SQLite', 'Redis', 'Supabase', 'Convex', 'Docker', 'AWS', 'ESP32-C3', 'BLE Mesh', 'MQTT'] },
 ];
 
-const headers = { Accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN && { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN }) };
 // A private repository answers 404 to the public API, so it reads as private; any other failure keeps the KB-synced fallbacks.
 const liveRepo = async (project) => {
   if (!project.repository) return { private: true };
+  const repoSlug = new URL(project.repository).pathname.split('/').filter(Boolean)[1]?.toLowerCase();
+  if (repoSlug && liveRepoByName.has(repoSlug)) {
+    const cached = liveRepoByName.get(repoSlug);
+    return { stars: cached.stargazers_count, private: cached.private };
+  }
   try {
     const response = await fetch('https://api.github.com/repos' + new URL(project.repository).pathname, { headers });
     if (response.status === 404) return { private: true };
