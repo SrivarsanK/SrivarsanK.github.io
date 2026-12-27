@@ -1,24 +1,32 @@
 import { execFileSync } from 'node:child_process';
 import { projects } from '../data/portfolio.js';
 
-// Google only trusts lastmod when it matches real edits, so each date is the last commit to that page's own source.
+// Google only trusts lastmod when it matches real edits, so each date is the last commit to what that page shows.
 // This needs full history (fetch-depth: 0 in CI). A page that isn't committed yet has no date.
 const lastCommit = (...source) => {
   try {
-    return execFileSync('git', ['log', '-1', '-s', '--format=%cI', ...source], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return Number(execFileSync('git', ['log', '-1', '-s', '--format=%ct', ...source], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
   } catch {
-    return '';
+    return 0;
   }
+};
+
+const template = lastCommit('--', ':(literal)src/pages/projects/[slug].astro');
+const projectEdit = (slug) => {
+  const entry = lastCommit('-L', `/slug: '${slug}'/,/^  },/:src/data/portfolio.js`);
+  // The KB supplies the dates a case page shows. Its star counts come after that line and change on every sync, so they don't count as edits.
+  const kbDates = lastCommit('-L', `/"slug": "${slug}"/,/"dates"/:src/data/kb-sync.json`);
+  return entry && Math.max(entry, kbDates, template);
 };
 
 export function GET({ site }) {
   const portrait = '/media/srivarsan-hero.webp';
   const pages = [
-    ['/', portrait, lastCommit('--', 'src/pages/index.astro', 'src/data')],
+    ['/', portrait, lastCommit('--', 'src/pages/index.astro', 'src/components', 'src/data')],
     ['/about.html', portrait, lastCommit('--', 'src/pages/about.html.astro', 'src/data/kb-sync.json')],
-    ...projects.map(({ slug }) => ['/projects/' + slug + '/', '/media/projects/' + slug + '.webp', lastCommit('-L', `/slug: '${slug}'/,/^  },/:src/data/portfolio.js`)]),
+    ...projects.map(({ slug }) => ['/projects/' + slug + '/', '/media/projects/' + slug + '.webp', projectEdit(slug)]),
   ];
-  const urls = pages.map(([path, image, modified]) => `<url><loc>${new URL(path, site).href}</loc>${modified && `<lastmod>${modified}</lastmod>`}<image:image><image:loc>${new URL(image, site).href}</image:loc></image:image></url>`);
+  const urls = pages.map(([path, image, modified]) => `<url><loc>${new URL(path, site).href}</loc>${modified ? `<lastmod>${new Date(modified * 1000).toISOString()}</lastmod>` : ''}<image:image><image:loc>${new URL(image, site).href}</image:loc></image:image></url>`);
   return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + urls.join('\n') + '\n</urlset>\n', {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },
   });

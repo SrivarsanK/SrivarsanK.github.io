@@ -21,6 +21,8 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.assemble.outputs.indexnow }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -67,6 +69,7 @@ jobs:
           API_URL: ${{ secrets.API_URL }}
 
       - name: Assemble and check Pages output
+        id: assemble
         run: |
           mkdir -p dist/desktop
           cp -a target/dx/web/release/web/public/. dist/desktop/
@@ -88,6 +91,9 @@ jobs:
           grep -oP '(?<=<loc>https://srivarsank.github.io)[^<]+' dist/sitemap.xml | while read -r page; do test -f "dist$page" || test -f "dist${page}index.html"; done
           test "$(grep -c '<loc>' dist/sitemap.xml)" = "$(grep -c '<lastmod>' dist/sitemap.xml)"
           grep -q '/desktop/' dist/desktop/index.html
+          # The deploy job sends this to IndexNow. It comes from this release's sitemap, because the live one can lag behind a deploy.
+          indexnow=$(grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -Rnc '{host: "srivarsank.github.io", key: "d2971e225500fbd7e9776562c4037ea4", urlList: [inputs]}')
+          echo "indexnow=$indexnow" | tee -a "$GITHUB_OUTPUT"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -111,7 +117,7 @@ jobs:
       - name: Submit pages to IndexNow
         if: github.event_name == 'push'
         continue-on-error: true
+        env:
+          PAYLOAD: ${{ needs.build-and-deploy.outputs.indexnow }}
         run: |
-          curl -fsS https://srivarsank.github.io/sitemap.xml | grep -oP '(?<=<loc>)[^<]+' \
-            | jq -Rn '{host: "srivarsank.github.io", key: "d2971e225500fbd7e9776562c4037ea4", urlList: [inputs]}' \
-            | curl -fsS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @-
+          curl -fsS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$PAYLOAD"
