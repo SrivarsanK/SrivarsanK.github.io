@@ -2,41 +2,25 @@
 import Base from '../layouts/Base.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import Stars from '../components/Stars.astro';
+import GlideDemo from '../components/GlideDemo.astro';
 import Socials from '../components/Socials.astro';
-import { profile, projects, skillGroups, usedIn, monthLabel, awards, leadership, kbMetrics, education } from '../data/portfolio.js';
+import { profile, person, projects, skillGroups, usedIn, monthLabel, awards, leadership, kbMetrics, education } from '../data/portfolio.js';
 
 const home = new URL('/', Astro.site).href;
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     // The WebSite node is what lets Google show "Srivarsan K" as the site name in results.
-    { '@type': 'WebSite', '@id': home + '#website', url: home, name: profile.name, alternateName: ['K. Srivarsan'], author: { '@id': home + '#person' } },
+    { '@type': 'WebSite', '@id': home + '#website', url: home, name: profile.name, alternateName: ['Srivarsan Kannan', 'SrivarsanK'], author: { '@id': home + '#person' } },
     {
       '@type': 'ProfilePage',
       url: home,
       isPartOf: { '@id': home + '#website' },
-      mainEntity: {
-        '@type': 'Person',
-        '@id': home + '#person',
-        name: profile.name,
-        alternateName: ['K. Srivarsan', 'K Srivarsan'],
-        url: home,
-        image: new URL('/media/srivarsan-hero.webp', Astro.site).href,
-        description: profile.description,
-        jobTitle: profile.title,
-        knowsAbout: ['Open source', 'Compiler design', 'Embedded systems', 'Agentic AI', ...skillGroups.flatMap((group) => group.skills)],
-        award: awards.map((item) => item.title),
-        homeLocation: { '@type': 'Place', name: 'Chennai, India' },
-        sameAs: [profile.linkedin, profile.github, profile.x, profile.buyMeACoffee],
-        affiliation: { '@type': 'CollegeOrUniversity', name: 'SRM Institute of Science and Technology, Ramapuram' },
-      },
+      mainEntity: person(Astro.site),
     },
   ],
 };
 
-const totalStars = projects.reduce((sum, project) => sum + project.stars, 0);
-const displayStars = Math.max(kbMetrics.totalStars, totalStars);
-const displayRepos = Math.max(kbMetrics.publicRepos, projects.filter((project) => !project.private).length);
 // Most-used first, so a recruiter's eye lands on the skills with the most proof behind them.
 const byUse = (skills) => [...skills].sort((a, b) => usedIn(b).length - usedIn(a).length);
 
@@ -55,7 +39,7 @@ const route = path.map((_, i) => (i === 0
   ? 'M' + routeX(0) + ' 50'
   : 'C' + routeX(i - 1) + ' ' + i * 100 + ' ' + routeX(i) + ' ' + i * 100 + ' ' + routeX(i) + ' ' + (i * 100 + 50))).join('');
 ---
-<Base title={profile.name + ' | ' + profile.title} description={profile.description} schema={schema}>
+<Base title="Srivarsan Kannan (Srivarsan K) | AI & Full-Stack Developer" description={profile.description} schema={schema}>
   <nav class="trail" aria-label="Sections of this page">
     <ol>
       {stops.map(([id, label]) => <li><a href={'#' + id} data-trail={id}><span>{label}</span></a></li>)}
@@ -81,7 +65,7 @@ const route = path.map((_, i) => (i === 0
               <Socials buttons />
             </div>
             <dl class="notes" data-hero-copy>
-              <div><dt>Open source</dt><dd>{displayStars}+ GitHub stars<br/>across {displayRepos} public repos</dd></div>
+              <div><dt>Open source</dt><dd>{kbMetrics.maintainedStars} GitHub stars<br/>across {kbMetrics.maintainedRepos} repos I maintain</dd></div>
               <div><dt>Community</dt><dd>Technical Lead, DSC<br/>Hackcelerate ’26 · DEV SUMMIT ’26</dd></div>
               <div><dt>Academic</dt><dd>B.Tech AI · CGPA {education.cgpa}<br/>Dev tools · AI · Embedded</dd></div>
             </dl>
@@ -97,34 +81,35 @@ const route = path.map((_, i) => (i === 0
     </div>
 
     <section class="band" id="work" aria-labelledby="work-title">
-      <header class="section-head" data-head>
+      <header class="section-head">
         <h2 id="work-title">Things I’ve <em>shipped</em></h2>
-        <p>Ranked by GitHub stars, most first. Every screenshot is the project running on my machine.</p>
+        <p>Ranked by GitHub stars, with private repos last. Every screenshot is the real app running.</p>
       </header>
       <ol class="prints">
         {projects.map((project, i) => (
           <li class:list={['print', i === 0 && 'print-lead']} data-print>
-            <a class="print-link" href={'/projects/' + project.slug + '/'}>
+            <div class="print-link">
               <b class="rank"><span class="sr-only">Rank </span>#{i + 1}</b>
-              <ProjectArt project={project} />
-              <div class="print-caption"><h3>{project.name}</h3><Stars project={project} /></div>
+              <ProjectArt project={project} crumple />
+              <div class="print-caption"><h3><a href={'/projects/' + project.slug + '/'}>{project.name}</a></h3><Stars project={project} /></div>
               <p>{project.summary}</p>
               <ul class="stack" aria-label="Main technologies">{project.stack.slice(0, 3).map((item) => <li>{item}</li>)}</ul>
-            </a>
+              {project.slug === 'glide' && <GlideDemo />}
+            </div>
           </li>
         ))}
-        <li class="note-slot"><a class="note note-more" data-note href={profile.github}>More experiments on GitHub <span aria-hidden="true">↗</span></a></li>
+        <li class="note-slot"><a class="note note-more" href={profile.github}>More experiments on GitHub <span aria-hidden="true">↗</span></a></li>
       </ol>
     </section>
 
     <section class="band" id="stack" aria-labelledby="stack-title">
-      <header class="section-head" data-head>
+      <header class="section-head">
         <h2 id="stack-title">What I <em>build with</em></h2>
         <p>Each tool links to the projects where I used it.</p>
       </header>
       <div class="drawer">
         {skillGroups.map((group) => (
-          <section class="folder" data-folder>
+          <section class="folder">
             <h3 class="folder-tab">{group.name}</h3>
             <ul class="folder-sheet">
               {byUse(group.skills).map((skill) => (
@@ -140,11 +125,11 @@ const route = path.map((_, i) => (i === 0
     </section>
 
     <section class="band" id="path" aria-labelledby="path-title">
-      <header class="section-head" data-head>
+      <header class="section-head">
         <h2 id="path-title">How I <em>got here</em></h2>
         <p>{path.length} builds since {monthLabel(path[0].started)}, in the order I started them.</p>
       </header>
-      <p class="note note-path" data-note>Alongside all of this, I’m a Technical Lead at the Developer Students Club.</p>
+      <p class="note note-path">Alongside all of this, I’m a Technical Lead at the Developer Students Club.</p>
       <div class="route">
         <svg class="route-line" viewBox={'0 0 100 ' + path.length * 100} preserveAspectRatio="none" aria-hidden="true"><path d={route} /></svg>
         <ol>
@@ -155,17 +140,16 @@ const route = path.map((_, i) => (i === 0
               <a class="route-card" href={'/projects/' + project.slug + '/'}>
                 <strong>{project.name}</strong>
                 <span>{project.context}{project.status === 'active' && project.dates ? ` · ${project.dates}` : ''}</span>
-                <p>{project.summary}</p>
               </a>
             </li>
           ))}
         </ol>
       </div>
       <div class="ledger-grid">
-        <section class="ledger-sheet" data-ledger aria-labelledby="awards-title">
+        <section class="ledger-sheet" aria-labelledby="awards-title">
           <header class="ledger-head">
             <h3 id="awards-title">Recognition &amp; <em>awards</em></h3>
-            <span class="ledger-count">{awards.length} verified</span>
+            <span class="ledger-count">{awards.length} results</span>
           </header>
           <ol class="ledger-list">
             {awards.map((item) => (
@@ -190,7 +174,7 @@ const route = path.map((_, i) => (i === 0
             ))}
           </ol>
         </section>
-        <section class="ledger-sheet" data-ledger aria-labelledby="leadership-title">
+        <section class="ledger-sheet" aria-labelledby="leadership-title">
           <header class="ledger-head">
             <h3 id="leadership-title">Leadership &amp; <em>community</em></h3>
             <span class="ledger-count">{leadership.length} roles</span>
@@ -222,7 +206,7 @@ const route = path.map((_, i) => (i === 0
       </div>
     </section>
 
-    <section class="contact-strip" id="contact" data-contact aria-labelledby="contact-title">
+    <section class="contact-strip" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Let’s build <em>something.</em></h2>
         <p>Hiring, open source, or want my résumé? Send a message and I’ll reply by email, or <a class="ink-link" href={profile.buyMeACoffee} target="_blank" rel="noopener noreferrer">buy me a coffee</a> to support my open-source work.</p>
@@ -312,27 +296,23 @@ const route = path.map((_, i) => (i === 0
         .from('[data-hero-art]', { scale: 0.96, rotation: -3, transformOrigin: '50% 100%' })
         .from('[data-hero-copy]', { y: 14, opacity: 0.55, stagger: 0.065 }, 0.12);
 
+      // Prints are the one thing that gets laid on the page: each drops in, lands crumpled and smooths flat.
       // Hidden states are set here rather than in CSS, so the page stays readable if this script never runs.
-      const enter = (targets, from, to = {}) => {
-        gsap.set(targets, from);
-        // Keyboard focus can land on an element before it has scrolled in; show it at once so the focus ring is never on something invisible.
-        for (const el of document.querySelectorAll(targets)) {
-          el.addEventListener('focusin', () => { gsap.killTweensOf(el); gsap.set(el, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1 }); });
-        }
-        ScrollTrigger.batch(targets, {
-          start: 'top 88%',
-          once: true,
-          // A whole batch lands within 0.4s so a skimming reader is never kept waiting.
-          onEnter: (batch) => gsap.to(batch, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: 0.55, ease: 'expo.out', stagger: { amount: Math.min(0.4, (batch.length - 1) * 0.07) }, ...to }),
-        });
-      };
-      enter('[data-head], [data-contact] > *', { opacity: 0, y: 28 });
-      enter('[data-print]', { opacity: 0, y: 48, rotation: (i) => (i % 2 ? 6 : -6) });
-      // Each screenshot lands crumpled and smooths flat as its card drops in.
-      ScrollTrigger.batch('[data-print] [data-paper]', { start: 'top 92%', once: true, onEnter: (batch) => batch.forEach((shot, i) => uncrumple(gsap, shot as HTMLElement, i * 0.07)) });
-      enter('[data-folder]', { opacity: 0, y: 64 });
-      enter('[data-ledger]', { opacity: 0, y: 28 });
-      enter('[data-note]', { opacity: 0, scale: 0.7, rotation: 12 }, { duration: 0.6, ease: 'back.out(2)' });
+      gsap.set('[data-print]', { opacity: 0, y: 48, rotation: (i) => (i % 2 ? 6 : -6) });
+      // Keyboard focus can land on a print before it has scrolled in; show it at once so the focus ring is never on something invisible.
+      for (const print of document.querySelectorAll('[data-print]')) {
+        print.addEventListener('focusin', () => { gsap.killTweensOf(print); gsap.set(print, { opacity: 1, y: 0, rotation: 0 }); });
+      }
+      ScrollTrigger.batch('[data-print]', {
+        start: 'top 88%',
+        once: true,
+        // A whole batch lands within 0.4s so a skimming reader is never kept waiting.
+        onEnter: (batch) => {
+          const each = Math.min(0.07, 0.4 / batch.length);
+          gsap.to(batch, { opacity: 1, y: 0, rotation: 0, duration: 0.55, ease: 'expo.out', stagger: each });
+          batch.forEach((print, i) => uncrumple(gsap, print.querySelector<HTMLElement>('[data-paper]')!, i * each));
+        },
+      });
 
       // The route draws itself as the reader scrolls, and each stop lands as the line reaches it.
       gsap.fromTo('.route-line', { clipPath: 'inset(0 0 100% 0)' }, {

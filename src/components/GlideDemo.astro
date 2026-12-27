@@ -1,0 +1,27 @@
+---
+// A toy version of what Glide does: one token changes in the source, and nothing around it moves.
+const swatches = { 'emerald-700': '#047857', 'sky-700': '#0369a1', 'amber-700': '#b45309' };
+const [first] = Object.keys(swatches);
+---
+<fieldset class="demo" data-demo style={'--pick:' + swatches[first]}>
+  <legend>Pick a colour to see the edit Glide would write</legend>
+  <div class="demo-row">
+    <span class="demo-button">Save changes</span>
+    {Object.entries(swatches).map(([name, colour]) => (
+      <label class="demo-swatch" style={'--swatch:' + colour}><input type="radio" name="swatch" value={name} checked={name === first} /><span class="sr-only">{name}</span></label>
+    ))}
+  </div>
+  <pre class="demo-diff" aria-live="polite"><del>- &lt;button class="bg-red-700"&gt;</del><ins>+ &lt;button class="bg-<b data-demo-token>{first}</b>"&gt;</ins></pre>
+</fieldset>
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-demo]')!;
+  const token = demo.querySelector<HTMLElement>('[data-demo-token]')!;
+  demo.addEventListener('change', (event) => {
+    const input = event.target as HTMLInputElement;
+    demo.style.setProperty('--pick', getComputedStyle(input).getPropertyValue('--swatch'));
+    token.textContent = input.value;
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      token.animate([{ backgroundColor: 'var(--note)' }, { backgroundColor: 'transparent' }], { duration: 900, easing: 'ease-out' });
+    }
+  });
+</script>

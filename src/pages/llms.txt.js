@@ -1,4 +1,4 @@
-import { profile, projects, socials, awards, leadership, kbMetrics, education, ageOn, studyLabel } from '../data/portfolio.js';
+import { profile, projects, socials, awards, leadership, kbMetrics, education, studyLabel } from '../data/portfolio.js';
 
 // A plain-Markdown summary for AI agents (llmstxt.org), built from the same data as the pages so it never drifts from them.
 export function GET({ site }) {
@@ -9,7 +9,7 @@ export function GET({ site }) {
     '',
     '> ' + profile.description,
     '',
-    `${profile.name} is ${ageOn(now)} and studies ${profile.course} at ${education.institution} (${profile.batch.join('-')} batch, ${studyLabel(now)}, CGPA ${education.cgpa}). ${kbMetrics.totalStars}+ GitHub stars across ${kbMetrics.publicRepos} public repositories; creator of Glide (${kbMetrics.glideStars} stars, ${kbMetrics.glideNpmDownloads.toLocaleString('en-US')}+ npm downloads). Open to internships and open-source work.`,
+    `${profile.name} studies ${profile.course} at ${education.institution} (${profile.batch.join('-')} batch, ${studyLabel(now)}, CGPA ${education.cgpa}). ${kbMetrics.maintainedStars} GitHub stars across ${kbMetrics.maintainedRepos} maintained repositories; creator of Glide (${kbMetrics.glideStars} stars, ${kbMetrics.glideNpmDownloads.toLocaleString('en-US')} npm downloads). Also known as Srivarsan Kannan (npm, glidesrc.com) and SrivarsanK (GitHub). Open to internships and open-source work.`,
     '',
     '## Projects',
     '',
@@ -17,7 +17,7 @@ export function GET({ site }) {
     '',
     '## Recognition & Awards',
     '',
-    ...awards.map((a) => `- **${a.result}** - ${a.event} (${a.organization}, ${a.year})${a.projectName ? ' · ' + a.projectName : ''}${a.eventUrl ? ' · Event: ' + a.eventUrl : ''}${a.url ? ' · Link: ' + a.url : ''}`),
+    ...awards.map((a) => `- **${a.result}** - ${a.event} (${a.organization}, ${a.year})${a.projectName ? ' · ' + a.projectName : ''}${a.eventUrl ? ' · Event: ' + a.eventUrl : ''}${a.url && !a.projectSlug ? ' · Link: ' + a.url : ''}`),
     '',
     '## Leadership',
     '',
@@ -28,7 +28,7 @@ export function GET({ site }) {
     '',
     '## Pages',
     '',
-    `- [About](${url('/about.html')}): background, CGPA, verified awards, leadership, and internships`,
+    `- [About](${url('/about.html')}): background, CGPA, awards, leadership, and internships`,
     `- [Home](${url('/')}): projects ranked by GitHub stars, skills, recognition, leadership, and contact form`,
     `- [Desktop OS Mode](${url('/desktop/')}): Rust/Dioxus WebAssembly desktop simulator`,
     '',

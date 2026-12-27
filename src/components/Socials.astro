@@ -1,7 +1,7 @@
 ---
 import { socials } from '../data/portfolio.js';
 
-// `buttons` renders round icon buttons that open into a pill with the handle on hover or focus;
+// `buttons` renders round icon buttons that show the handle on a paper tag on hover or focus;
 // without it, plain text links in the style `linkClass` gives them.
 const { linkClass, buttons = false } = Astro.props;
 const icons = {
@@ -23,7 +23,7 @@ const icons = {
           rel={href.startsWith('mailto:') ? undefined : 'me noopener noreferrer'}
         >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={icons[label]} />
-          <span class="social-text" aria-hidden="true"><span>{handle}</span></span>
+          <span class="social-tag" aria-hidden="true">{handle}</span>
         </a>
       ))}
     </div>
