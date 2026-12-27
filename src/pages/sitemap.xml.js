@@ -14,9 +14,9 @@ const lastCommit = (...source) => {
 const template = lastCommit('--', ':(literal)src/pages/projects/[slug].astro');
 const projectEdit = (slug) => {
   const entry = lastCommit('-L', `/slug: '${slug}'/,/^  },/:src/data/portfolio.js`);
-  // The KB supplies the dates a case page shows. Its star counts come after that line and change on every sync, so they don't count as edits.
-  const kbDates = lastCommit('-L', `/"slug": "${slug}"/,/"dates"/:src/data/kb-sync.json`);
-  return entry && Math.max(entry, kbDates, template);
+  // The KB supplies a case page's dates and links. Each -L searches on from the one before, so this skips the star counts, which change on every sync.
+  const kb = lastCommit(...[`/"slug": "${slug}"/,+1`, '/"dates"/,+1', '/"repoUrl"/,/"npmUrl"/'].flatMap((lines) => ['-L', lines + ':src/data/kb-sync.json']));
+  return entry && Math.max(entry, kb, template);
 };
 
 export function GET({ site }) {

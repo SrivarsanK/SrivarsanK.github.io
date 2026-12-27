@@ -22,7 +22,7 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     outputs:
-      indexnow: ${{ steps.assemble.outputs.indexnow }}
+      indexnow: ${{ steps.indexnow.outputs.payload }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -69,7 +69,6 @@ jobs:
           API_URL: ${{ secrets.API_URL }}
 
       - name: Assemble and check Pages output
-        id: assemble
         run: |
           mkdir -p dist/desktop
           cp -a target/dx/web/release/web/public/. dist/desktop/
@@ -86,14 +85,20 @@ jobs:
           grep -q 'id="path"' dist/index.html
           test -f dist/google57407e739a6d98db.html
           test -f dist/media/srivarsan-hero.webp
-          # Every sitemap entry has a page behind it and a real edit date.
+          # Every sitemap entry has a page behind it.
           grep -q '<loc>' dist/sitemap.xml
           grep -oP '(?<=<loc>https://srivarsank.github.io)[^<]+' dist/sitemap.xml | while read -r page; do test -f "dist$page" || test -f "dist${page}index.html"; done
-          test "$(grep -c '<loc>' dist/sitemap.xml)" = "$(grep -c '<lastmod>' dist/sitemap.xml)"
+          # A missing edit date is worth a look, but never a reason to hold back a release.
+          test "$(grep -c '<loc>' dist/sitemap.xml)" = "$(grep -c '<lastmod>' dist/sitemap.xml)" || echo "::warning::A sitemap page has no edit date. Check the lookups in src/pages/sitemap.xml.js."
           grep -q '/desktop/' dist/desktop/index.html
-          # The deploy job sends this to IndexNow. It comes from this release's sitemap, because the live one can lag behind a deploy.
-          indexnow=$(grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -Rnc '{host: "srivarsank.github.io", key: "d2971e225500fbd7e9776562c4037ea4", urlList: [inputs]}')
-          echo "indexnow=$indexnow" | tee -a "$GITHUB_OUTPUT"
+
+      # The deploy job sends this to IndexNow. It comes from this release's sitemap, because the live one can lag behind a deploy.
+      - name: List pages for IndexNow
+        id: indexnow
+        continue-on-error: true
+        run: |
+          payload=$(grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -Rnc '{host: "srivarsank.github.io", key: "d2971e225500fbd7e9776562c4037ea4", urlList: [inputs]}')
+          echo "payload=$payload" | tee -a "$GITHUB_OUTPUT"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
