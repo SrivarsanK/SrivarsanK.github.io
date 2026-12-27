@@ -21,8 +21,7 @@ const fetchJson = async (url, reqHeaders = { 'User-Agent': 'SrivarsanK-portfolio
 // Fetch live GitHub profile/repo stats and @srivarsank/glide npm metrics at build time (6h cron),
 // falling back gracefully to kb-sync.json when offline or rate-limited.
 const todayIso = new Date().toISOString().slice(0, 10);
-const [liveUser, liveOwnedRepos, liveNpmLatest, liveNpmDownloads] = await Promise.all([
-  fetchJson('https://api.github.com/users/SrivarsanK', headers),
+const [liveOwnedRepos, liveNpmLatest, liveNpmDownloads] = await Promise.all([
   fetchJson('https://api.github.com/users/SrivarsanK/repos?per_page=100&type=owner', headers),
   fetchJson('https://registry.npmjs.org/%40srivarsank%2Fglide/latest'),
   fetchJson(`https://api.npmjs.org/downloads/range/2025-01-01:${todayIso}/%40srivarsank%2Fglide`),
@@ -37,15 +36,8 @@ const liveBot = liveRepoByName.get('discordbot');
 const liveNpmTotal = Array.isArray(liveNpmDownloads?.downloads)
   ? liveNpmDownloads.downloads.reduce((sum, row) => sum + Number(row.downloads || 0), 0)
   : null;
-const liveTotalStars = liveReposArr
-  ? liveReposArr.reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0)
-  : null;
-const liveNonForkStars = liveReposArr
-  ? liveReposArr.filter((r) => !r.fork).reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0)
-  : null;
-const liveForkStars = liveReposArr
-  ? liveReposArr.filter((r) => r.fork).reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0)
-  : null;
+// Stars on forks belong to the original projects. The DSC bot is the exception: it is a fork I maintain.
+const liveMaintained = liveReposArr?.filter((repo) => !repo.fork || repo === liveBot);
 
 export const education = {
   institution: kbSync.identity?.education?.institution ?? 'SRM Institute of Science & Technology (Ramapuram)',
@@ -55,11 +47,9 @@ export const education = {
 };
 
 export const kbMetrics = {
-  publicRepos: liveUser?.public_repos ?? kbSync.identity?.metrics?.publicRepos ?? 61,
-  followers: liveUser?.followers ?? kbSync.identity?.metrics?.followers ?? 51,
-  totalStars: liveTotalStars ?? kbSync.identity?.metrics?.totalStars ?? 626,
-  nonForkStars: liveNonForkStars ?? kbSync.identity?.metrics?.nonForkStars ?? 408,
-  forkStars: liveForkStars ?? kbSync.identity?.metrics?.forkStars ?? 218,
+  maintainedRepos: liveMaintained?.length ?? 33,
+  maintainedStars: liveMaintained?.reduce((sum, repo) => sum + repo.stargazers_count, 0)
+    ?? (kbSync.identity?.metrics?.nonForkStars ?? 389) + (kbSync.identity?.metrics?.dscBotStars ?? 189),
   glideStars: liveGlide?.stargazers_count ?? kbSync.identity?.metrics?.glideStars ?? 232,
   glideForks: liveGlide?.forks_count ?? kbSync.identity?.metrics?.glideForks ?? 12,
   glideNpmDownloads: liveNpmTotal ?? kbSync.identity?.metrics?.glideNpmDownloads ?? 2921,
@@ -67,7 +57,8 @@ export const kbMetrics = {
 };
 
 export const awards = kbSync.achievements ?? [];
-export const leadership = kbSync.leadership ?? [];
+// The KB text carries old star counts; the project cards show the live ones.
+export const leadership = (kbSync.leadership ?? []).map((item) => ({ ...item, impact: item.impact?.replace(/\d+★ /, '') }));
 
 export const profile = {
   name: 'Srivarsan K',
@@ -77,20 +68,34 @@ export const profile = {
   buyMeACoffee: kbSync.identity?.links?.buyMeACoffee ?? 'https://buymeacoffee.com/srivarsank',
   email: 'srivarsankannan@gmail.com',
   title: 'AI, Systems & Full-Stack Developer',
-  description: `Srivarsan K is an open-source AI, systems, and full-stack developer studying B.Tech AI (CGPA ${education.cgpa}) at SRMIST Chennai. Creator of Glide (${kbMetrics.glideStars}★, ${fmtNum(kbMetrics.glideNpmDownloads)}+ npm). Builds in TypeScript, Python, C and Rust.`,
-  born: '2006-09-09',
+  description: 'Srivarsan K is an open-source AI and full-stack developer in Chennai, studying B.Tech AI at SRMIST. Creator of Glide, a visual editor that writes to your source code.',
   course: education.degree,
   cgpa: education.cgpa,
   batch: [2024, 2028],
 };
 
-// Age and year of study are worked out at build time; the site rebuilds every six hours, so both stay current.
-export const ageOn = (date) => {
-  const born = new Date(profile.born);
-  const hadBirthday = date.getUTCMonth() > born.getUTCMonth() || (date.getUTCMonth() === born.getUTCMonth() && date.getUTCDate() >= born.getUTCDate());
-  return date.getUTCFullYear() - born.getUTCFullYear() - (hadBirthday ? 0 : 1);
+// The one Person node every page shares, so search engines see a single entity.
+// The alternate names are the ones I use on npm and glidesrc.com, and on GitHub.
+export const person = (site) => {
+  const home = new URL('/', site).href;
+  return {
+    '@type': 'Person',
+    '@id': home + '#person',
+    name: profile.name,
+    alternateName: ['Srivarsan Kannan', 'K. Srivarsan', 'SrivarsanK'],
+    url: home,
+    image: new URL('/media/srivarsan-hero.webp', site).href,
+    description: profile.description,
+    jobTitle: profile.title,
+    knowsAbout: ['Developer tools', 'Open source', 'Compiler design', 'Abstract syntax trees', 'Artificial intelligence', 'Embedded systems', 'Full-stack development'],
+    award: awards.map((item) => item.title),
+    homeLocation: { '@type': 'Place', name: 'Chennai, India' },
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'SRM Institute of Science and Technology, Ramapuram' },
+    sameAs: [profile.github, profile.linkedin, profile.x, 'https://dev.to/ksrivarsan', 'https://www.youtube.com/@KSrivarsan', profile.buyMeACoffee],
+  };
 };
-// The academic year turns over in July.
+
+// Year of study is worked out at build time; the site rebuilds every six hours, so it stays current. The academic year turns over in July.
 export const yearOfStudy = (date) => date.getUTCFullYear() - profile.batch[0] + (date.getUTCMonth() >= 6 ? 1 : 0);
 export const studyLabel = (date) => {
   const year = yearOfStudy(date);
@@ -99,7 +104,6 @@ export const studyLabel = (date) => {
 
 // Self-check on every build: dates on either side of each boundary.
 for (const [got, want] of [
-  [ageOn(new Date('2026-09-08T12:00Z')), 19], [ageOn(new Date('2026-09-09T12:00Z')), 20],
   [studyLabel(new Date('2026-06-30T12:00Z')), '2nd year'], [studyLabel(new Date('2026-11-15T12:00Z')), '3rd year'],
   [studyLabel(new Date('2028-07-01T12:00Z')), 'Graduated 2028'],
 ]) if (got !== want) throw new Error(`portfolio date maths: got ${got}, want ${want}`);
@@ -120,6 +124,7 @@ const glideNpm = fmtNum(kbMetrics.glideNpmDownloads);
 // `started` is the month the repository was created; it orders the path section.
 // Each project has a 1200x750 screenshot of it running locally at public/media/projects/<slug>.webp; `shot` is its alt text.
 // `stars` defaults to the KB-synced snapshot; the build replaces it with the live count from GitHub when online.
+// `private` works the same way: it is the fallback for when GitHub can't be reached, so a private repo is never linked by mistake.
 const catalogue = [
   {
     slug: 'glide',
@@ -128,17 +133,17 @@ const catalogue = [
     npmUrl: glideKb.npmUrl ?? 'https://www.npmjs.com/package/@srivarsank/glide',
     shot: 'The Glide editor open on a test site, with the layers tree, a live canvas and the properties panel',
     name: 'Glide',
-    category: 'Local-first visual code editor',
-    summary: `Local-first visual editor (${glideVersion}, ${glideNpm}+ npm) for React, Next.js, Vue, Svelte, Astro, and HTML with syntax-preserving AST write-back and 18 stdio MCP tools.`,
+    category: 'Visual editor for React, Vue, Svelte and Astro',
+    summary: 'Click an element on your running dev server, change it like you would in a design tool, and Glide writes the edit into your source file.',
     repository: glideKb.repoUrl ?? 'https://github.com/SrivarsanK/Glide',
     live: glideKb.liveUrl ?? 'https://www.glidesrc.com/',
     started: '2026-06',
-    context: `Open source · ${glideVersion} · ${glideNpm}+ npm`,
+    context: 'Open source (Apache-2.0)',
     stack: ['TypeScript', 'Node.js', 'Vite', 'React', 'Vue', 'Svelte', 'Astro', 'MCP', 'Babel', 'Recast'],
     sections: [
-      ['What it does', `Glide (${glideVersion}, Apache-2.0, ${glideNpm}+ npm downloads via @srivarsank/glide) lets developers select and edit elements directly on their running Vite dev server. Changing colours, spacing, text, or layout writes atomic diffs straight into source code so every visual tweak lands as a clean Git diff - no cloud sync and no separate design file. Live docs and showcase: glidesrc.com (100/100 SEO/GEO).`],
-      ['How it works', 'A dev-only Vite plugin (glideSourceStamping) stamps elements with file, line, and column coordinates and serves the canvas at /__glide/ on 127.0.0.1 for origin isolation. A serialized transaction server verifies SHA-256 stale-file digests and splices only the edited token via Babel, Recast, and PostCSS AST/CST writers while preserving comments, formatting, and Tailwind responsive/state variants.'],
-      ['Framework support, AI agents & verification', 'Glide supports React, Next.js, Vue SFCs, Svelte, Astro, and plain HTML. It ships a zero-SDK 18-tool stdio MCP server plus 3 bundled coding-agent skills for Claude Code, Cursor, Antigravity, and Codex, backed by 79 Vitest suites (909 passing tests) and indexed in XERJ Corpus Hub.'],
+      ['What it does', `Glide lets you select elements on your running Vite or Next.js dev server and change their colour, spacing, text or layout. Each change is written to your source file, so it shows up as an ordinary Git diff. There is no separate design file to keep in sync. It works with React, Next.js, Vue, Svelte, Astro and plain HTML. The current release is ${glideVersion}, and it has been downloaded ${glideNpm} times from npm.`],
+      ['How it works', 'A dev-only plugin stamps each element with its file, line and column, and serves the canvas at /__glide/ on 127.0.0.1. When you save an edit, a local server checks a SHA-256 digest to make sure the file hasn’t changed underneath you, then replaces only the edited token using Babel, Recast and PostCSS. Your comments, formatting and Tailwind variants stay as you wrote them. If Glide can’t make an edit exactly, it refuses.'],
+      ['Working with coding agents', 'Glide also ships an MCP server with 18 tools and three bundled skills, so Claude Code, Cursor and Codex can edit the page too. Their edits go through the same write server and share the same undo history as yours.'],
     ],
   },
   {
@@ -146,145 +151,170 @@ const catalogue = [
     stars: kbProjects.discordbot?.stars ?? 164,
     shot: 'The bot’s landing page, “Power up your server”, with cards for music, LeetCode sync, anti-nuke and server stats',
     name: 'DSC Discord Bot',
-    category: 'Community automation & 2FA LeetCode verifier',
-    summary: 'Production Discord bot and web dashboard for DSC SRMIST Ramapuram with 2-factor Tesseract.js OCR + LeetCode API verification and Lavalink audio.',
+    category: 'Discord bot with LeetCode verification',
+    summary: 'The Developer Students Club’s Discord bot. It moderates, plays music, and checks every LeetCode solve twice before giving points.',
     repository: kbProjects.discordbot?.repoUrl ?? 'https://github.com/SrivarsanK/discordbot',
-    live: kbProjects.discordbot?.liveUrl ?? 'https://bot.developerstudents.club',
     started: '2026-06',
-    context: 'Developer Students Club · Production',
+    context: 'Developer Students Club, SRMIST Ramapuram',
     stack: ['JavaScript', 'Node.js', 'discord.js', 'Drizzle ORM', 'PostgreSQL', 'Tesseract.js'],
     sections: [
-      ['What it does', 'Built as Technical Lead for the Developer Students Club at SRMIST Ramapuram (142+ commits). It covers anti-nuke protection, auto-moderation, levelling, custom profiles, and Lavalink music, and server admins configure everything from the live web dashboard at bot.developerstudents.club.'],
-      ['LeetCode verification', 'Members link their LeetCode account with a one-time token placed in their profile. Each solve they submit passes two checks: Tesseract.js reads a round code from the screenshot, and the LeetCode API confirms an accepted submission within 24 hours. Points feed weekly and monthly club leaderboards.'],
-      ['How it’s built', 'Written in JavaScript on Node.js with Express and discord.js, backed by Drizzle ORM on PostgreSQL behind the dashboard.'],
+      ['What it does', 'I built this as Technical Lead for the Developer Students Club at SRMIST Ramapuram. It covers anti-nuke protection, auto-moderation, levelling, custom profiles and Lavalink music, and server admins configure it from a web dashboard.'],
+      ['LeetCode verification', 'Members link their LeetCode account by putting a one-time token in their profile. Each solve they submit then passes two checks: Tesseract.js reads a round code from the screenshot, and the LeetCode API confirms an accepted submission within 24 hours. Points feed weekly and monthly club leaderboards.'],
+      ['How it’s built', 'JavaScript on Node.js with Express and discord.js, and Drizzle ORM on PostgreSQL behind the dashboard.'],
+    ],
+  },
+  {
+    slug: 'cad-mob',
+    stars: kbProjects['cad-mob']?.stars ?? 8,
+    shot: 'CAD-Mob’s studio with 64 Porto taxi trips drawn over a dark map as hexagons and corridors, beside distance and speed figures',
+    name: 'CAD-Mob',
+    category: 'GPS trip analysis in the browser',
+    summary: 'Drop a file of GPS trips into your browser to see hotspots, origin-destination flows and road-closure detours. The file never leaves your machine.',
+    repository: kbProjects['cad-mob']?.repoUrl ?? 'https://github.com/SrivarsanK/CAD-mob',
+    live: 'https://cad-mob.vercel.app/',
+    started: '2026-02',
+    context: 'Open-source urban mobility tool',
+    stack: ['Rust', 'WebAssembly', 'Next.js', 'React', 'TypeScript', 'MapLibre GL'],
+    sections: [
+      ['What it does', 'CAD-Mob is a workbench for people who study how cities move. It reads GeoJSON, Porto taxi CSV, Beijing T-Drive and GTFS files, cleans the GPS points, and shows trips, hotspots, stay points and origin-destination flows on a map. You can also draw a closed zone and see how trips would detour around it.'],
+      ['How it works', 'All the analysis is a Rust core compiled to WebAssembly, which runs inside the browser tab. Points are filtered by range, timestamp order and speed, then grouped into H3 hexagons. Results export as GeoJSON, CSV or JSON.'],
+      ['Starting over', 'Early versions had machine-learning services that were only stubs, and a dashboard with placeholder numbers. For v1.0 I deleted both and kept only what the app can actually compute.'],
     ],
   },
   {
     slug: 'pranrakshak',
-    stars: kbProjects.pranrakshak?.stars ?? 1,
+    stars: kbProjects.pranrakshak?.stars ?? 0,
     shot: 'PranRakshak’s offline Mine Control Portal showing a 3-node bench tunnel map, 0.72 m/s airflow, 12 ppm peak gas, and live node readings',
     name: 'PranRakshak',
-    category: 'Offline mine gas-leak digital twin',
-    summary: 'Wall-mounted offline mine gas-leak pinpointing platform uniting 10 Hz ISO C11 ESP32-C3 BLE Mesh nodes, a 1D-FVM physics solver (0.130 m error), and a SHA-256 SQLite WAL blackbox.',
+    category: 'Offline mine gas-leak detection',
+    summary: 'Finds where gas is leaking in a mine tunnel using wall-mounted sensors and an airflow model, with no internet connection.',
     repository: kbProjects.pranrakshak?.repoUrl ?? 'https://github.com/SrivarsanK/PranRakshak',
     eventUrl: 'https://www.vishwakarma-awards.org/',
     started: '2026-10',
-    context: 'Vishwakarma Awards 2026-27 · Stage 3 (Ongoing)',
+    context: 'Vishwakarma Awards 2026-27, Stage 3',
     stack: ['C / C++', 'Python', 'FastAPI', 'SQLite', 'ESP32-C3', 'BLE Mesh'],
     sections: [
-      ['What it does', 'PranRakshak is an active wall-mounted, zero-cloud mine gas-leak pinpointing platform and digital twin built by Team Codemium (VK26-IITH-SM-0275). Currently in ongoing Stage 3 (Functional Prototype) development (Oct 2026 - Present) for the Vishwakarma Awards 2026-27 organized by Maker Bhavan Foundation and IIT Hyderabad.'],
-      ['Embedded firmware & physics twin', 'Portable ISO C11 10 Hz DSP firmware runs on ESP32-C3 wall nodes and transmits compact 11-byte unsegmented BLE Mesh PDUs to an offline gateway. A Python 1D-FVM Taylor-ADE MAP solver pinpoints leak positions with a 0.130 m median error across 25/25 Monte Carlo runs and 100% rejection of transient 3-second puffs.'],
-      ['Offline portal & verification', 'All telemetry and incidents log to a tamper-evident SHA-256 SQLite WAL blackbox surfaced through a 140.95 KiB zero-cloud 5-page Mine Control Portal (2D/2.5D tunnel maps, fault checks, and LIVE BLE Hardware Lock), verified by 43/43 passing pytest tests.'],
+      ['What it does', 'PranRakshak estimates where along a tunnel a gas leak is, so a crew knows more than that a sensor went off. Team Codemium is building it for the Vishwakarma Awards 2026-27, run by Maker Bhavan Foundation and IIT Hyderabad. We are in Stage 3, the functional prototype.'],
+      ['How it works', 'ESP32-C3 nodes on the tunnel wall sample gas and airflow ten times a second and send 11-byte Bluetooth Mesh packets to a gateway. The gateway runs a one-dimensional airflow model in Python and works backwards from the readings to the leak position. Every reading and incident goes into a SQLite log chained with SHA-256, so later tampering shows.'],
+      ['Results so far', 'In simulation, the solver placed 25 out of 25 leaks with a median error of 0.130 m, and it ignored every three-second puff that wasn’t a real leak. The control portal is 141 KB and loads nothing from the internet.'],
     ],
   },
   {
     slug: 'ridesuraksha',
-    stars: kbProjects.ridesuraksha?.stars ?? 7,
-    shot: 'RideSuraksha’s landing page with the headline “Shield the driven” and a payout velocity of 0.14 seconds',
+    stars: kbProjects.ridesuraksha?.stars ?? 1,
+    shot: 'RideSuraksha’s landing page, “Your income. Protected. Automatically.”, with a note that it is a sandbox and not a retail insurance product',
     name: 'RideSuraksha',
-    category: 'Parametric gig-worker income insurance',
-    summary: 'Parametric income insurance PWA that pays gig delivery workers automatically via UPI when severe weather or disruptions halt work.',
+    category: 'Parametric income cover for gig workers',
+    summary: 'Watches rain, heat and air quality across 62 Chennai delivery zones and simulates when a gig worker’s income cover would pay out.',
     repository: kbProjects.ridesuraksha?.repoUrl ?? 'https://github.com/SrivarsanK/RideSuraksha',
     live: kbProjects.ridesuraksha?.liveUrl ?? 'https://ridesuraksha.vercel.app/',
     eventUrl: 'https://www.guidewire.com/resources/blog/developers/guidewire-devtrails-turns-a-university-hackathon-into-a-real-world-build',
     started: '2026-03',
-    context: 'Guidewire DEVTrails 2026 · Semi-Finalist',
-    stack: ['Next.js', 'TypeScript', 'React', 'FastAPI', 'Python', 'XGBoost', 'Convex', 'Docker', 'Tailwind CSS'],
+    context: 'Guidewire DEVTrails 2026, semi-finalist',
+    stack: ['Rust', 'Next.js', 'TypeScript', 'React', 'Convex'],
     sections: [
-      ['What it does', 'RideSuraksha is a parametric income insurance PWA for India’s gig delivery workers. When a verified disruption such as heavy rain, severe pollution, or a curfew stops deliveries, the payout triggers automatically to the worker’s UPI account - no claim form and no adjuster.'],
-      ['How it works', 'Workers pay a weekly premium priced by XGBoost zone risk models adjusted with live weather forecasts. Automated anti-fraud checks cross-verify GPS traces, accelerometer telemetry, nearby worker readings, and historical patterns before releasing funds.'],
-      ['Recognition', 'Semi-Finalist at Guidewire DEVTrails 2026 (103 commits), built end-to-end across Next.js, FastAPI, XGBoost, Convex, and Docker.'],
+      ['What it does', 'When heavy rain or bad air stops deliveries, gig workers lose the day’s pay. RideSuraksha models parametric cover for that: if the weather in a zone crosses a set limit, the payout is triggered without a claim form. It is a sandbox. It sells no insurance, collects no premiums and moves no real money.'],
+      ['How it works', 'One Rust service polls Open-Meteo for live weather and air quality across 62 Chennai zones, applies fixed trigger rules, and streams events to two Next.js apps: a risk map for insurers, and a companion for workers in English and Tamil.'],
+      ['What I changed', 'The hackathon version ran four Python processes and ran out of memory on a 512 MB server. I replaced them, and a broken Express backend, with that single Rust service. I also removed the code that stored Aadhaar and PAN details, because the app never needed them.'],
     ],
   },
   {
     slug: 'nexus-solo',
-    stars: kbProjects['nexus-solo']?.stars ?? 6,
-    shot: 'Nexus Solo’s landing page: “Your AI command center for creators”',
+    stars: kbProjects['nexus-solo']?.stars ?? 1,
+    private: true,
+    shot: 'Nexus Solo’s landing page, “Run a 10-creator agency completely solo”, beside a preview of its command center',
     name: 'Nexus Solo',
-    category: 'Multi-agent AI creator command center',
-    summary: 'Five coordinated LangGraph AI agents with Creator DNA voice-matching across 10 Indian languages on AWS.',
+    category: 'AI workspace for creator managers',
+    summary: 'A workspace for one person managing several creators, with five agents for scripts, trends, comment backlash, brand deals and analytics.',
     repository: kbProjects['nexus-solo']?.repoUrl ?? 'https://github.com/SrivarsanK/aws_a4b',
+    live: 'https://nexus-radar-ten.vercel.app',
     eventUrl: 'https://hack2skill.com/event/ai-for-bharat',
     started: '2026-02',
-    context: 'AWS AI for Bharat 2026 · Semi-Finalist',
-    stack: ['Python', 'TypeScript', 'Node.js', 'LangGraph', 'PostgreSQL', 'Redis', 'Docker', 'AWS'],
+    context: 'AWS AI for Bharat 2026, semi-finalist',
+    stack: ['Rust', 'Next.js', 'TypeScript', 'SQLite', 'LangGraph', 'PostgreSQL', 'Redis', 'AWS'],
     sections: [
-      ['What it does', 'Nexus Solo is a multi-agent AI command center for solo creators. Five specialized agents handle content drafting, trend intelligence, crisis monitoring, brand deals, and analytics.'],
-      ['How it works', 'Agents coordinate over a LangGraph graph state and message bus backed by PostgreSQL, Redis, Docker, and AWS. The Creator DNA engine analyses a creator’s post history to match voice and platform cadence.'],
-      ['Recognition & languages', 'Semi-Finalist at the AWS AI for Bharat Hackathon 2026, supporting 10 Indian languages across regional and global creator platforms.'],
+      ['What it does', 'Nexus Solo keeps a creator roster in one place. Its agents draft scripts in each creator’s voice, match new topics to the right creator, flag comment threads that are turning hostile (including in Hinglish), and benchmark sponsorship rates in rupees.'],
+      ['The hackathon version', 'The first version ran its agents on LangGraph with PostgreSQL and Redis on AWS. It reached the semi-finals of the AWS AI for Bharat Hackathon 2026.'],
+      ['The rewrite', 'I rebuilt the backend in Rust with SQLite. It now starts with no API keys at all, and a Gemini or YouTube key can be added later.'],
     ],
   },
   {
     slug: 'yara',
-    stars: kbProjects.yara?.stars ?? 4,
+    stars: kbProjects.yara?.stars ?? 2,
+    private: true,
     shot: 'YARA’s map of Chennai buses with route chips above it and a nearest-stop list with arrival times beside it',
     name: 'YARA',
-    category: 'Real-time public transit intelligence',
-    summary: 'Offline-tolerant transit platform streaming FastAPI/MQTT/SSE telemetry with Kalman filtering verified over 60 s GPS dropouts on Chennai MTC GTFS data.',
+    category: 'Bus arrival times for Chennai',
+    summary: 'Predicts when a Chennai bus will come back, by following it through the outbound trip, the halt at the terminal and the return.',
     repository: kbProjects.yara?.repoUrl ?? 'https://github.com/SrivarsanK/SIH-inthack-2026',
+    live: 'https://yara-transit-dashboard.vercel.app',
     secondaryUrl: 'https://github.com/SrivarsanK/YARA-mobile',
     secondaryLabel: 'Mobile app source',
     started: '2026-08',
     context: 'Smart India Hackathon 2026',
-    stack: ['Python', 'FastAPI', 'Astro', 'React', 'React Native', 'TypeScript', 'MQTT', 'Kalman Filter', 'Docker'],
+    stack: ['Rust', 'React Native', 'Astro', 'React', 'TypeScript', 'Python', 'FastAPI', 'MQTT', 'Kalman Filter'],
     sections: [
-      ['What it does', 'When a bus runs late on its outbound route, passengers waiting at the terminal for the return trip get no reliable information. YARA links consecutive trips so the return ETA compounds the outbound leg, terminal halt, and return leg alongside live occupancy bands.'],
-      ['How it works', 'A Python simulator streams multi-bus telemetry over MQTT/SSE and injects delays, GPS dropouts, and crowding. A Kalman filter smooths vehicle state through blackouts, while a FastAPI engine computes compound ETAs for an Astro/React web dashboard and a React Native commuter app.'],
-      ['Verification & scale', 'Built for Smart India Hackathon 2026 (160 commits across a 5-person team). The Kalman filter verification suite passes all edge-case checks, including 60-second continuous GPS dropouts on Chennai MTC GTFS routes.'],
+      ['What it does', 'When a bus runs late on its outbound route, people waiting at the terminal for the return trip get no warning. YARA links the two trips, so the return estimate already includes the delay.'],
+      ['How it works', 'A Kalman filter keeps each bus’s position usable when GPS drops out, and it is tested on gaps of 60 seconds. The backend began in Python with FastAPI and MQTT and is now one Rust service, feeding an Astro dashboard and a React Native app.'],
+      ['Honest labels', 'Every vehicle is marked as live GPS, scheduled, simulated or cached, so nobody mistakes a demo bus for a real one. Five of us built it for Smart India Hackathon 2026.'],
     ],
   },
   {
     slug: 'urjabandhu',
-    stars: kbProjects.urjabandhu?.stars ?? 6,
+    stars: kbProjects.urjabandhu?.stars ?? 2,
+    private: true,
     shot: 'UrjaBandhu’s landing page, “Smarter energy decisions”, with a question box for electricity advice',
     name: 'UrjaBandhu',
-    category: 'AI electricity optimization & NILM',
-    summary: 'Electricity bill optimizer combining Time Series Foundation Models, OCR appliance detection, and Non-Intrusive Load Monitoring (NILM).',
+    category: 'Electricity bill calculator for Indian homes',
+    summary: 'Works out an Indian household’s electricity bill on its own state tariff, and warns before a few extra units push it over a slab limit.',
     repository: kbProjects.urjabandhu?.repoUrl ?? 'https://github.com/SrivarsanK/UrjaBandhu',
-    live: kbProjects.urjabandhu?.liveUrl ?? 'https://urjabandhu.vercel.app',
+    live: 'https://urjabandhu-mocha.vercel.app',
     eventUrl: 'https://cni.iisc.ac.in/hackathons/gen-AI-2025/',
     started: '2025-08',
-    context: 'IndiaAI Impact Gen-AI 2025 · 16th Place (CNI, IISc Bangalore)',
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Python', 'Tesseract.js', 'XGBoost', 'Tailwind CSS'],
+    context: 'IndiaAI Impact Gen-AI 2025, 16th place',
+    stack: ['Next.js', 'TypeScript', 'React', 'Supabase', 'PostgreSQL', 'Tesseract.js', 'XGBoost', 'Tailwind CSS'],
     sections: [
-      ['What it does', 'UrjaBandhu helps households cut electricity bills by forecasting consumption, disaggregating usage by appliance, and delivering plain-language energy advice across multiple Indian languages.'],
-      ['How it works', 'Non-intrusive load monitoring (NILM) splits aggregate meter readings into per-appliance loads, Time Series Foundation Models and forecasting pipelines project monthly bills, and OCR reads appliance rating labels from photos to estimate power draw.'],
-      ['Recognition', 'Placed 16th in the Final Round at the IndiaAI Impact Gen-AI Hackathon 2025 hosted by the Centre for Networked Intelligence (CNI), IISc Bangalore in partnership with IBM Research India.'],
+      ['What it does', 'Indian electricity tariffs jump at slab limits. In Tamil Nadu, going from 500 to 501 units adds about ₹243 to the bill. UrjaBandhu covers eight electricity boards, shows how close you are to the next jump, and finds the appliance that is pushing you there.'],
+      ['Planning ahead', 'It compares a 5-star AC with a 3-star one, estimates rooftop solar payback under the PM Surya Ghar scheme, and checks a printed bill for overcharging. The calculator needs no login.'],
+      ['The hackathon version', 'The first version forecast usage, split a meter reading into appliances (non-intrusive load monitoring) and read rating labels from photos. It placed 16th in the final round of the IndiaAI Impact Gen-AI Hackathon 2025, hosted by the Centre for Networked Intelligence at IISc Bangalore with IBM Research India.'],
     ],
   },
   {
     slug: 'mindbridge',
-    stars: kbProjects.mindbridge?.stars ?? 8,
-    shot: 'MindBridge’s landing page, “Your recovery journey starts here”, with its privacy commitments',
+    stars: kbProjects.mindbridge?.stars ?? 1,
+    private: true,
+    shot: 'MindBridge’s landing page, “Daily reflection & calm for Indian students”, with its privacy commitments and a helpline banner',
     name: 'MindBridge',
-    category: 'Privacy-first mental wellness platform',
-    summary: 'Privacy-first mental wellness companion for students with mood tracking, crisis escalation, and encrypted peer support.',
+    category: 'Student reflection and stress toolkit',
+    summary: 'A free, non-clinical stress toolkit for Indian students aged 18 and over, in six languages, with the Tele-MANAS 14416 helpline built in.',
     repository: kbProjects.mindbridge?.repoUrl ?? 'https://github.com/SrivarsanK/MindBridge',
-    live: kbProjects.mindbridge?.liveUrl ?? 'https://hackelite-mindbridge.vercel.app',
+    live: 'https://mindbridge-toolkit.vercel.app',
     started: '2025-10',
-    context: 'Student wellbeing · Deployed on Vercel',
+    context: 'Student wellbeing project',
     stack: ['Next.js', 'React', 'TypeScript', 'Convex', 'Clerk', 'Tailwind CSS'],
     sections: [
-      ['What it does', 'MindBridge is a privacy-first mental health support platform for students combining an AI companion with mood tracking, dream analysis, and anonymous peer matching.'],
-      ['Safety & privacy', 'Conversations run through layered crisis detection that escalates when someone needs human support, while peer chats stay end-to-end encrypted.'],
-      ['Language support', 'The interface supports six Indian languages and runs in production on Vercel with Next.js, TypeScript, Tailwind CSS, and Clerk authentication.'],
+      ['What it does', 'MindBridge has guided breathing, a mood journal and reflection prompts in English, Hindi, Bengali, Tamil, Telugu and Marathi. It is not therapy or medical care, and the app says so.'],
+      ['If someone is in crisis', 'A fixed set of rules, not an AI model, looks for signs of crisis and shows the Tele-MANAS 14416 helpline straight away.'],
+      ['Where the data goes', 'Breathing exercises run in the browser without an account. Signed-in check-ins and journals are stored in Convex, and can be deleted in one click. The optional AI prompts are processed by Google’s Gemini API.'],
     ],
   },
   {
     slug: 'blindspot',
     stars: kbProjects.blindspot?.stars ?? 2,
+    private: true,
     shot: 'Blindspot’s live monitor flagging a high-severity pass-through case, with the transaction network beside it',
     name: 'Blindspot',
     category: 'Money-mule fraud detection',
-    summary: 'A Rust and React console that flags money-mule networks in real-time payment streams.',
+    summary: 'Flags bank accounts that collect money from several people and pass it on within minutes, a common sign of a money mule.',
     repository: kbProjects.blindspot?.repoUrl ?? 'https://github.com/SrivarsanK/synesis',
+    live: 'https://synesis-blindspot.onrender.com',
     started: '2026-10',
     context: 'Synesis Hackathon 2026',
-    stack: ['Rust', 'React', 'TypeScript', 'SQLite', 'Cytoscape.js', 'Python'],
+    stack: ['Rust', 'React', 'TypeScript', 'SQLite', 'Cytoscape.js'],
     sections: [
-      ['What it does', 'Blindspot helps fraud analysts spot money-mule accounts in instant payment systems such as UPI by detecting funds that fan in from several accounts and fan out again within minutes.'],
-      ['How it detects', 'The Rust engine keeps rolling in-memory windows for each account, flagging candidates when at least three distinct senders pay in within 15 minutes and at least 80% leaves within the next 10. Regular merchant settlement histories receive a 30-point risk reduction to keep ordinary sellers out of the queue.'],
-      ['Scope', 'Every case carries reason codes and an interactive Cytoscape.js transaction graph to support analyst review without auto-freezing funds.'],
+      ['What it does', 'Blindspot helps fraud analysts spot money-mule accounts in instant payment systems such as UPI. Money arrives from several accounts and leaves again within minutes, and Blindspot draws that path.'],
+      ['How it detects', 'A Rust engine keeps a rolling window for each account. It flags an account when at least three different senders pay in within 15 minutes and at least 80% of that leaves within the next 10. Accounts with a regular merchant settlement history lose 30 risk points, which keeps ordinary sellers out of the queue.'],
+      ['What it leaves to people', 'Every case lists the reasons it was flagged and shows the transactions as a graph. Blindspot never freezes money by itself; an analyst decides.'],
     ],
   },
 ];
@@ -321,10 +351,10 @@ export const monthLabel = (started) =>
 
 // Ranked by stars, most first. A private repository has no public count and ranks last.
 export const projects = (await Promise.all(catalogue.map(async (project) => ({
+  private: false,
   ...project,
   dates: kbProjects[project.slug]?.dates ?? monthLabel(project.started),
   status: kbProjects[project.slug]?.status ?? 'shipped',
-  private: false,
   ...(await liveRepo(project)),
 }))))
   .sort((a, b) => a.private - b.private || b.stars - a.stars);

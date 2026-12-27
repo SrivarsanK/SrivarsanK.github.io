@@ -1,7 +1,8 @@
 ---
 // Every screenshot is 1200x750 (16:10), captured from the project running locally, so the frame never crops it.
 // `describe` exposes the alt text; cards leave it off because the link already names the project.
-const { project, describe = false, eager = false } = Astro.props;
+// `crumple` adds the warp filter that the homepage animates; other pages skip its 81 KB texture.
+const { project, describe = false, eager = false, crumple = false } = Astro.props;
 
 // Each print tears its own way: the tear is seeded from the slug, so it is stable from build to build.
 let seed = [...project.slug].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
@@ -26,16 +27,17 @@ const tear = (inset, depth) => {
   })).join(' ');
 };
 const mask = (points) => "url('data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${points}"/></svg>`) + "')";
-// shortcut: the filter id is per slug, so one project shown twice on a page would share a warp; add a suffix prop if that ever happens.
+// The transition name lets a print travel from its card to its case page.
+// shortcut: the filter id and transition name are per slug, so a page can show each project once; add a suffix prop if that ever changes.
 const warpId = 'warp-' + project.slug;
 ---
-<div class="shot" data-paper style={`--tear-paper:${mask(tear(0.2, 1.6))};--tear-print:${mask(tear(2.4, 2.8))};--warp:url(#${warpId})`}>
-  <svg class="shot-warp" aria-hidden="true" focusable="false">
+<div class="shot" data-paper style={`--tear-paper:${mask(tear(0.2, 1.6))};--tear-print:${mask(tear(2.4, 2.8))};--warp:url(#${warpId});view-transition-name:shot-${project.slug}`}>
+  {crumple && <svg class="shot-warp" aria-hidden="true" focusable="false">
     <filter id={warpId} x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
       <feImage href="/media/paper/warp.png" preserveAspectRatio="none" result="warp" />
       <feDisplacementMap in="SourceGraphic" in2="warp" scale="0" xChannelSelector="R" yChannelSelector="G" />
     </filter>
-  </svg>
+  </svg>}
   <div class="shot-view">
     <img src={'/media/projects/' + project.slug + '.webp'} width="1200" height="750" alt={describe ? project.shot : ''} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </div>

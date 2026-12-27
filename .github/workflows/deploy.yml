@@ -21,9 +21,14 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.payload }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # The sitemap dates each page from its last commit, so it needs the full history.
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -80,9 +85,20 @@ jobs:
           grep -q 'id="path"' dist/index.html
           test -f dist/google57407e739a6d98db.html
           test -f dist/media/srivarsan-hero.webp
-          grep -q 'github.com/SrivarsanK/aws_a4b' dist/projects/nexus-solo/index.html
-          grep -q 'https://srivarsank.github.io/projects/nexus-solo/' dist/sitemap.xml
+          # Every sitemap entry has a page behind it.
+          grep -q '<loc>' dist/sitemap.xml
+          grep -oP '(?<=<loc>https://srivarsank.github.io)[^<]+' dist/sitemap.xml | while read -r page; do test -f "dist$page" || test -f "dist${page}index.html"; done
+          # A missing edit date is worth a look, but never a reason to hold back a release.
+          test "$(grep -c '<loc>' dist/sitemap.xml)" = "$(grep -c '<lastmod>' dist/sitemap.xml)" || echo "::warning::A sitemap page has no edit date. Check the lookups in src/pages/sitemap.xml.js."
           grep -q '/desktop/' dist/desktop/index.html
+
+      # The deploy job sends this to IndexNow. It comes from this release's sitemap, because the live one can lag behind a deploy.
+      - name: List pages for IndexNow
+        id: indexnow
+        continue-on-error: true
+        run: |
+          payload=$(grep -oP '(?<=<loc>)[^<]+' dist/sitemap.xml | jq -Rnc '{host: "srivarsank.github.io", key: "d2971e225500fbd7e9776562c4037ea4", urlList: [inputs]}')
+          echo "payload=$payload" | tee -a "$GITHUB_OUTPUT"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -102,3 +118,11 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      # Bing, and the assistants that search through it, hear about edits right away instead of at their next crawl.
+      - name: Submit pages to IndexNow
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          PAYLOAD: ${{ needs.build-and-deploy.outputs.indexnow }}
+        run: |
+          curl -fsS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$PAYLOAD"

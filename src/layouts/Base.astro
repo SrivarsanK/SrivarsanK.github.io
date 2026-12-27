@@ -21,7 +21,10 @@ const socialImage = new URL('/media/social-card.jpg', Astro.site);
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
+    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
+    {/* Inline, because Chrome can check for this before the stylesheet has loaded, and then it skips the transition. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    {!noindex && <link rel="canonical" href={canonical.href} />}
     <link rel="icon" type="image/png" href="/media/mark.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Srivarsan K" />

@@ -38,6 +38,7 @@
   --tone-4: #bccad1;
   --sheet-glass: #faf5ebf0;
   --on-ink: #fff8ee;
+  --green: #3b6a34;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -76,7 +77,7 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 .wordmark, .portrait-mark {
   font: 850 2.65rem/0.85 var(--heading); letter-spacing: -0.12em; text-decoration: none;
 }
-.wordmark span, .portrait-mark span, .eyebrow span { color: var(--red); }
+.wordmark span, .portrait-mark span { color: var(--red); }
 .masthead nav, .footer-links, .intro-links { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(0.75rem, 2.6vw, 2.6rem); }
 .masthead nav a, .footer a { font-weight: 650; text-decoration: none; }
 .masthead a:hover, .footer a:hover { color: var(--red); }
@@ -111,7 +112,6 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
   font: 800 clamp(2.4rem, 6vw, 5.4rem)/1 var(--heading); transform: rotate(11deg);
 }
 .spread-content { min-width: 0; align-self: center; }
-.eyebrow { color: var(--muted); font: 600 0.9rem/1.35 var(--body); }
 .intro h1 {
   margin: 0.48rem 0 1rem; max-width: 13ch; font-size: clamp(3.2rem, 7vw, 7.3rem);
   font-weight: 800; letter-spacing: -0.075em; line-height: 0.89; text-wrap: balance;
@@ -126,19 +126,24 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 }
 .ink-link:hover { text-decoration-thickness: 2px; }
 .socials { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.85rem; }
-/* A round icon that opens into a pill with the handle; the hidden column grows instead of the width, so nothing reflows mid-frame. */
+/* The button never moves or grows, so it can't slide out from under the pointer; the handle shows on a paper tag below it. */
 .social {
-  display: inline-grid; grid-template-columns: 20px 0fr; align-items: center; height: 46px; padding: 0 12px;
-  border: 1px solid var(--edge); border-radius: 23px; color: var(--ink); background: var(--sheet); box-shadow: 2px 5px 10px var(--shade-1);
-  text-decoration: none; overflow: hidden;
-  transition: grid-template-columns 320ms cubic-bezier(.2, .8, .2, 1), column-gap 320ms cubic-bezier(.2, .8, .2, 1), translate 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  position: relative; display: grid; place-items: center; width: 46px; height: 46px;
+  border: 1px solid var(--edge); border-radius: 50%; color: var(--ink); background: var(--sheet); box-shadow: 2px 5px 10px var(--shade-1);
+  transition: color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
-.social svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: color 200ms ease; }
-.social-text { min-width: 0; overflow: hidden; }
-.social-text span { display: block; padding-right: 0.3rem; font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
-.social:hover, .social:focus-visible { grid-template-columns: 20px 1fr; column-gap: 0.6rem; translate: 0 -2px; border-color: var(--red); }
-.social:hover { box-shadow: 1px 10px 18px var(--shade-2); }
-.social:hover svg, .social:focus-visible svg { color: var(--red); }
+.social svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.social-tag {
+  position: absolute; z-index: 1; top: calc(100% + 0.45rem); left: 50%; padding: 0.35rem 0.6rem; translate: -50% -0.35rem; rotate: -2deg;
+  color: var(--note-ink); background: var(--note); box-shadow: 1px 4px 8px var(--shade-3); font-size: 0.85rem; font-weight: 700; line-height: 1.2;
+  text-decoration: none; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 140ms ease, translate 220ms cubic-bezier(.16, 1, .3, 1);
+}
+/* Tags at either end line up with their button instead of its centre, so a long handle stays inside the column. */
+.social:first-child .social-tag { left: 0; translate: 0 -0.35rem; }
+.social:nth-last-child(-n + 2) .social-tag { left: auto; right: 0; translate: 0 -0.35rem; }
+.social:hover, .social:focus-visible { color: var(--red); border-color: var(--red); box-shadow: 1px 8px 16px var(--shade-2); }
+.social:hover .social-tag, .social:focus-visible .social-tag { opacity: 1; translate: -50% 0; }
+.social:is(:first-child, :nth-last-child(-n + 2)):is(:hover, :focus-visible) .social-tag { translate: 0 0; }
 .notes { border-left: 1px solid var(--line); padding-left: clamp(0.85rem, 2vw, 1.5rem); }
 .notes div + div { margin-top: 0.5rem; }
 .notes dt { font-weight: 800; line-height: 1.2; }
@@ -202,7 +207,7 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 .section-head h2 { font-size: clamp(2.5rem, 6.2vw, 5.4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; text-wrap: balance; }
 .section-head p { margin-top: 0.8rem; max-width: 50ch; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.15rem); }
 
-.prints { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 2.6rem) clamp(0.9rem, 1.8vw, 1.8rem); list-style: none; margin: 0; padding: 0; }
+.prints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 2.6rem) clamp(0.9rem, 1.8vw, 1.8rem); list-style: none; margin: 0; padding: 0; }
 .print { position: relative; min-width: 0; }
 .print-lead { grid-column: 1 / -1; }
 /* The #1 project runs the full width: screenshot left, write-up right. */
@@ -225,8 +230,12 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 }
 .print:nth-child(even) .print-link::before { left: 26%; rotate: 4deg; }
 .print-link:hover { translate: 0 -2px; box-shadow: 1px 12px 22px var(--shade-2); }
-.print-link:focus-visible { translate: 0 -2px; }
-.print-link:hover .shot-view img, .print-link:focus-visible .shot-view img { scale: 1.03; }
+.print-link:hover .shot-view img, .print-link:has(h3 a:focus-visible) .shot-view img { scale: 1.03; }
+/* The project name is the link; it stretches over the whole print, and the focus ring follows the print. */
+.print-caption a { text-decoration: none; }
+.print-caption a::after { content: ''; position: absolute; inset: 0; }
+.print-caption a:focus-visible { outline: 0; }
+.print-caption a:focus-visible::after { outline: 3px solid var(--red); outline-offset: 5px; }
 .rank {
   position: absolute; z-index: 2; top: clamp(1.3rem, 2vw, 1.9rem); left: clamp(-0.6rem, -0.5vw, -0.3rem); padding: 0.15rem 0.55rem 0.2rem;
   color: var(--on-ink); background: var(--red); box-shadow: 1px 3px 6px var(--shade-4); font: italic 600 1.15rem/1.1 var(--serif);
@@ -234,7 +243,7 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 .print-lead .rank { font-size: 1.6rem; }
 .stars { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink); font: 700 0.95rem/1 var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stars svg { width: 0.95em; height: 0.95em; fill: var(--star); }
-.stars-private { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+.stars-none { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .print-caption { display: flex; justify-content: space-between; gap: 0.2rem; align-items: center; margin-top: 0.65rem; }
 .print-caption h3 { font-size: clamp(1.1rem, 1.6vw, 1.45rem); letter-spacing: -0.035em; }
@@ -243,7 +252,19 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 .print-link .stack li { padding: 0.16rem 0.42rem; font-size: 0.75rem; }
 .print-lead h3 { font-size: clamp(1.6rem, 2.8vw, 2.6rem); }
 .print-lead .print-link p { max-width: 46ch; font-size: clamp(1rem, 1.25vw, 1.15rem); }
-.print-lead .print-link p + p { margin-top: -0.25rem; font-size: 0.95rem; }
+
+.demo { position: relative; z-index: 1; grid-row: 5; min-width: 0; margin: 1.2rem 0 0; padding: 0.9rem 0 0; border: 0; border-top: 1px dotted var(--rule); }
+.demo legend { float: left; width: 100%; margin-bottom: 0.7rem; padding: 0; font-size: 0.95rem; font-weight: 700; }
+.demo-row { clear: both; display: flex; flex-wrap: wrap; align-items: center; }
+.demo-button { margin-right: 0.3rem; padding: 0.6rem 0.8rem; border-radius: 0.4rem; color: var(--on-ink); background: var(--pick); font-weight: 700; line-height: 1; transition: background-color 240ms ease; }
+.demo-swatch { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; cursor: pointer; }
+.demo-swatch input { appearance: none; width: 1.5rem; height: 1.5rem; margin: 0; border: 3px solid var(--sheet); border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px var(--rule); cursor: inherit; }
+.demo-swatch input:checked { box-shadow: 0 0 0 2px var(--ink); }
+.demo-swatch input:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.demo-diff { margin: 0.7rem 0 0; overflow-x: auto; font: 500 0.8rem/1.7 var(--mono); }
+.demo-diff del, .demo-diff ins { display: block; width: max-content; min-width: 100%; text-decoration: none; }
+.demo-diff del { color: var(--red); }
+.demo-diff ins { color: var(--green); }
 
 .drawer { display: grid; padding-top: 2.4rem; }
 .folder {
@@ -268,7 +289,7 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 .folder-sheet li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.8rem; padding: 0.5rem 0; border-bottom: 1px dotted var(--rule); }
 .skill { font-weight: 750; }
 .skill-count { margin-left: 0.5rem; color: var(--muted); font: 500 0.8rem/1 var(--body); }
-.skill-used { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.05rem 0.7rem; margin-left: auto; font-size: 0.84rem; }
+.skill-used { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.3rem 0.7rem; margin-left: auto; font-size: 0.84rem; }
 .skill-used a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .skill-used a:hover { text-decoration-thickness: 2px; }
 
@@ -298,7 +319,6 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 .route-card:focus-visible { translate: 0 -3px; }
 .route-card strong { display: block; font: 800 clamp(1.15rem, 1.8vw, 1.5rem)/1.1 var(--heading); letter-spacing: -0.03em; }
 .route-card span { display: block; margin-top: 0.25rem; color: var(--red); font-size: 0.82rem; font-weight: 700; }
-.route-card p { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; line-height: 1.42; }
 
 .ledger-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -402,7 +422,6 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 .case-facts dd { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .case-shot { margin-top: clamp(2rem, 5vw, 4rem); }
 .case-shot .shot { filter: drop-shadow(2px 16px 18px var(--shade-4)); }
-.case-shot .shot.is-crumpling { filter: var(--warp) drop-shadow(2px 16px 18px var(--shade-4)); }
 .case-body {
   display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr); gap: clamp(2rem, 6vw, 6rem);
   margin-top: clamp(3rem, 7vw, 6rem);
@@ -436,6 +455,7 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
   .portrait-spark { top: 8%; }
   .intro-grid { gap: 0.85rem; }
   .prints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .note-slot { grid-column: auto; align-content: center; }
 }
 @media (max-width: 900px) {
   /* The trail moves from the left margin to a pill at the bottom, where a thumb can reach it. */
@@ -515,6 +535,8 @@ h1 em, h2 em { color: var(--red); font: italic 500 1.02em/1 var(--serif); letter
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  /* Between pages, a print is carried from its card to its case page. Base.astro switches this on. */
+  ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }

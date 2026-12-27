@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
 import Stars from '../../components/Stars.astro';
-import { profile, projects, skillGroups, monthLabel } from '../../data/portfolio.js';
+import { profile, person, projects, skillGroups, monthLabel } from '../../data/portfolio.js';
 
 export function getStaticPaths() {
   return projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, rank: i + 1, next: projects[(i + 1) % projects.length] } }));
@@ -10,26 +10,38 @@ export function getStaticPaths() {
 
 const { project, rank, next } = Astro.props;
 const home = new URL('/', Astro.site).href;
-// The summary alone is a fragment; naming the author and stack makes a full snippet search engines and AI answers can quote.
-const description = `${project.summary} Built by ${profile.name} with ${new Intl.ListFormat('en').format(project.stack.slice(0, 3))}.`;
+// The visible summary does not name me; the snippet search engines and AI answers quote should.
+const description = `${project.summary} Built by ${profile.name}.`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareSourceCode',
-  name: project.name,
-  description,
-  url: new URL(Astro.url.pathname, Astro.site).href,
-  image: new URL('/media/projects/' + project.slug + '.webp', Astro.site).href,
-  codeRepository: project.private ? undefined : project.repository,
-  dateCreated: project.started,
-  programmingLanguage: project.stack.filter((item) => skillGroups[0].skills.includes(item)),
-  keywords: project.stack.join(', '),
-  author: { '@type': 'Person', '@id': home + '#person', name: profile.name, url: home },
+  '@graph': [
+    {
+      '@type': 'SoftwareSourceCode',
+      name: project.name,
+      description,
+      url,
+      image: new URL('/media/projects/' + project.slug + '.webp', Astro.site).href,
+      codeRepository: project.private ? undefined : project.repository,
+      dateCreated: project.started,
+      programmingLanguage: project.stack.filter((item) => skillGroups[0].skills.includes(item)),
+      keywords: project.stack.join(', '),
+      author: person(Astro.site),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: profile.name, item: home },
+        { '@type': 'ListItem', position: 2, name: project.name, item: url },
+      ],
+    },
+  ],
 };
 ---
 <Base title={project.name + ' | ' + project.category + ' | ' + profile.name} description={description} schema={schema}>
   <main id="main" class="case">
     <a class="ink-link" href="/#work">← All projects</a>
-    <header class="case-head" data-enter>
+    <header class="case-head">
       <h1>{project.name}</h1>
       <p class="case-lede">{project.summary}</p>
       <div class="case-actions">
@@ -40,8 +52,8 @@ const schema = {
       </div>
       <dl class="case-facts">
         <div><dt>GitHub</dt><dd><Stars project={project} /></dd></div>
-        <div><dt>Rank</dt><dd>#{rank} of {projects.length} by stars</dd></div>
-        {project.npmDownloads && <div><dt>npm</dt><dd>{project.npmDownloads.toLocaleString('en-US')}+ downloads</dd></div>}
+        {!project.private && <div><dt>Rank</dt><dd>#{rank} of {projects.length} by stars</dd></div>}
+        {project.npmDownloads && <div><dt>npm</dt><dd>{project.npmDownloads.toLocaleString('en-US')} downloads</dd></div>}
         <div><dt>Timeline</dt><dd>{project.dates || monthLabel(project.started)}</dd></div>
         <div>
           <dt>Built for</dt>
@@ -53,7 +65,7 @@ const schema = {
         </div>
       </dl>
     </header>
-    <div class="case-shot" data-enter><ProjectArt project={project} describe eager /></div>
+    <div class="case-shot"><ProjectArt project={project} describe eager /></div>
     <div class="case-body">
       <aside>
         <h2>Built with</h2>
@@ -71,15 +83,4 @@ const schema = {
       <ProjectArt project={next} />
     </a>
   </main>
-  <script>
-    import { gsap } from 'gsap';
-    import { uncrumple } from '../../scripts/paper';
-
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.timeline({ defaults: { ease: 'expo.out', duration: 1 } })
-        .from('.case-head > *', { y: 24, opacity: 0, stagger: 0.07 })
-        .from('.case-shot', { y: 60, opacity: 0, scale: 0.97, duration: 1.2 }, 0.2);
-      uncrumple(gsap, document.querySelector<HTMLElement>('.case-shot [data-paper]')!, 0.2);
-    });
-  </script>
 </Base>
